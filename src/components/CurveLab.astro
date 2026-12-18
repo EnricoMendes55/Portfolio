@@ -77,7 +77,8 @@ const def = [0.7, 0, 0.3, 1];
   .chip { min-height: 44px; padding: 0 14px; font: 400 0.75rem var(--font-mono); letter-spacing: .04em; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 2px; transition: color var(--dur-quick), border-color var(--dur-quick); }
   .chip[aria-pressed="true"] { color: var(--color-text); border-color: var(--color-accent); }
   @media (hover: hover) { .chip:hover { color: var(--color-text); border-color: var(--color-border-control); } }
-  .lab__fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .lab__copy, .lab__stage { min-width: 0; }
+  .lab__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: 8px; margin-top: 16px; }
   .lab__fields label { display: grid; gap: 4px; }
   .lab__fields input { width: 100%; min-height: 44px; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border-control); border-radius: 2px; padding: 0 8px; font: 400 0.875rem var(--font-mono); }
   .lab__out { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
@@ -97,8 +98,8 @@ const def = [0.7, 0, 0.3, 1];
   .lab__btns { display: flex; gap: 8px; }
   .lab__fields input:focus-visible { outline-offset: 1px; }
   .lab__fields input[aria-invalid="true"] { border-color: var(--color-danger); }
-  .lab__dur { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
-  .lab__dur input { flex: 1; min-height: 44px; accent-color: var(--color-accent); }
+  .lab__dur { display: flex; align-items: center; gap: 8px 12px; flex: 1; min-width: min(100%, 220px); flex-wrap: wrap; }
+  .lab__dur input { flex: 1; min-width: 6rem; min-height: 44px; accent-color: var(--color-accent); }
   @media (min-width: 900px) { .lab { grid-template-columns: 1fr 1fr; } .lab__stage { border-top: 0; border-left: 1px solid var(--color-border-subtle); } }
 </style>
 <script>

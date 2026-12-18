@@ -59,6 +59,8 @@ export function initHeader(): void {
       }
     });
     document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) close(); });
+    // Safari does not focus a button on click, so Escape may arrive at the body: listen on the document while open.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) close(root.contains(document.activeElement) || document.activeElement === document.body); });
     root.addEventListener('focusout', (e) => { if (!root.contains((e as FocusEvent).relatedTarget as Node)) close(); });
   });
 }

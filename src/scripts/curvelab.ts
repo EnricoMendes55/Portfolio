@@ -3,10 +3,9 @@
  * Plain SVG + pointer events + the Web Animations API (no library). Works with touch, mouse and keyboard;
  * number fields are the non-drag alternative. Reduced motion: replay jumps instead of animating.
  */
+import { clamp, clampBezier, parseDecimal, round2, sameCurve, toCss } from './easing';
+
 const BOX = { x0: 80, y0: 320, size: 240 }; // unit square in the 400x400 viewBox (y is flipped)
-const Y_MIN = -0.33, Y_MAX = 1.33;
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const px = (x: number) => BOX.x0 + x * BOX.size;
 const py = (y: number) => BOX.y0 - y * BOX.size;
 
@@ -30,7 +29,7 @@ export function initCurveLab(root: HTMLElement): void {
   let anim: Animation | null = null;
   let run = 0; // generation counter: a new replay cancels the previous dot loop
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = () => `cubic-bezier(${v.map((n) => round2(n)).join(', ')})`;
+  const css = () => toCss(v);
 
   function render() {
     const [x1, y1, x2, y2] = v;
@@ -47,7 +46,7 @@ export function initCurveLab(root: HTMLElement): void {
     });
     fields.forEach((f, i) => { if (document.activeElement !== f) f.value = String(round2(v[i])); });
     cssOut.textContent = css();
-    presets.forEach((p) => p.setAttribute('aria-pressed', String(JSON.parse(p.dataset.preset!).every((n: number, i: number) => round2(n) === round2(v[i])))));
+    presets.forEach((p) => p.setAttribute('aria-pressed', String(sameCurve(JSON.parse(p.dataset.preset!), v))));
   }
 
   const trackWidth = () => root.querySelector<HTMLElement>('.lab__track')!.clientWidth - box.offsetWidth;
@@ -71,7 +70,7 @@ export function initCurveLab(root: HTMLElement): void {
   }
 
   function setV(next: number[], replay = true) {
-    v = [clamp(next[0], 0, 1), clamp(next[1], Y_MIN, Y_MAX), clamp(next[2], 0, 1), clamp(next[3], Y_MIN, Y_MAX)];
+    v = clampBezier(next);
     render();
     if (replay && !reduce()) play();
   }
@@ -108,9 +107,8 @@ export function initCurveLab(root: HTMLElement): void {
   });
 
   // Text fields accept "0.7" or "0,7"; out-of-range values are clamped on commit and flagged while typing.
-  const parse = (t: string) => parseFloat(t.replace(',', '.'));
-  fields.forEach((f, i) => f.addEventListener('input', () => {
-    const n = parse(f.value);
+    fields.forEach((f, i) => f.addEventListener('input', () => {
+    const n = parseDecimal(f.value);
     f.setAttribute('aria-invalid', String(Number.isNaN(n)));
     if (!Number.isNaN(n)) { const next = [...v]; next[i] = n; setV(next, false); }
   }));

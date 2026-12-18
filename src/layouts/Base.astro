@@ -67,13 +67,19 @@ const jsonLd = {
         try {
           if (!sessionStorage.getItem('emv-logo')) { sessionStorage.setItem('emv-logo', '1'); d.classList.add('logo-play'); }
         } catch (e) {}
-        var h = location.hash;
         var map = { home: 'top', about: 'about', work: 'work', projects: 'work', services: 'work', skills: 'capabilities', process: 'capabilities', numbers: 'top', contact: 'contact' };
-        var key = h.replace(/^#\/?/, '').replace(/^#/, '').replace(/\/$/, '');
-        if (h.indexOf('#/') === 0 || (key && map[key] && key !== map[key])) {
-          var id = map[key] || (key && !map.hasOwnProperty(key) ? key : '');
-          history.replaceState(null, '', location.pathname + location.search + (id && id !== 'top' ? '#' + id : ''));
+        // Old Vue links used #/route and #name. Rewrite them to the new section ids (on load and on later hash changes).
+        function fix(scroll) {
+          var h = location.hash;
+          var key = h.replace(/^#\/?/, '').replace(/^#/, '').replace(/\/$/, '');
+          if (h.indexOf('#/') === 0 || (key && map[key] && key !== map[key])) {
+            var id = map[key] || (key && !map.hasOwnProperty(key) ? key : '');
+            history.replaceState(null, '', location.pathname + location.search + (id && id !== 'top' ? '#' + id : ''));
+            if (scroll) { var el = document.getElementById(id || 'top'); if (el) el.scrollIntoView(); }
+          }
         }
+        fix(false);
+        window.addEventListener('hashchange', function () { fix(true); });
       })();
     </script>
   </head>

@@ -8,6 +8,7 @@ export function initCases(): void {
   const bySlug = new Map(dialogs.map((d) => [d.dataset.case!, d]));
   let opener: HTMLElement | null = null;
   let current: HTMLDialogElement | null = null;
+  let pushed = false; // true when this page opened the dialog by adding a history entry
   const hashFor = (slug: string) => `#case-${slug}`;
 
   function open(slug: string, from?: HTMLElement | null, push = true) {
@@ -21,14 +22,18 @@ export function initCases(): void {
     dlg.querySelector<HTMLElement>('[data-case-scroll]')!.scrollTop = 0;
     dlg.querySelector<HTMLElement>('[data-case-scroll]')!.focus({ preventScroll: true });
     observe(dlg);
-    if (push && location.hash !== hashFor(slug)) history.pushState(null, '', hashFor(slug));
+    if (push && location.hash !== hashFor(slug)) { history.pushState(null, '', hashFor(slug)); pushed = true; }
   }
 
   function closeAll(fromHash = false) {
     if (current?.open) current.close();
     current = null;
     document.body.classList.remove('is-locked');
-    if (!fromHash && location.hash.startsWith('#case-')) history.pushState(null, '', location.pathname + location.search);
+    if (!fromHash && location.hash.startsWith('#case-')) {
+      // Closing should leave history as it was: step back over the entry we added, or replace a deep-link entry.
+      if (pushed) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+    }
+    pushed = false;
     opener?.focus({ preventScroll: true });
   }
 

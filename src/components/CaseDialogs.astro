@@ -6,6 +6,15 @@ const { content } = Astro.props;
 const { ui } = content;
 const cases = content.work.cases;
 ---
+<noscript>
+  <!-- Without JavaScript the dialogs cannot open, so the case studies are shown as plain sections below the page. -->
+  <style>
+    dialog.case { display: block !important; position: static !important; width: auto !important; max-width: 1200px; height: auto !important; max-height: none !important; margin: 0 auto !important; padding: 48px var(--gutter) 0 !important; border: 0; background: transparent; color: inherit; }
+    dialog.case .case__panel { position: static !important; height: auto !important; display: block !important; border: 0; background: transparent; }
+    .case__bar, .case__index, .row__arrow { display: none !important; }
+    .case__scroll { overflow: visible !important; height: auto !important; }
+  </style>
+</noscript>
 {cases.map((c, i) => (
   <dialog class="case" data-case={c.slug} data-index={i} aria-labelledby={`dlg-${c.slug}`}>
     <div class="case__panel">
