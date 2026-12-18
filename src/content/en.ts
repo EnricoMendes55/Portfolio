@@ -147,8 +147,8 @@ const en: SiteContent = {
         ],
         metrics: [
           { value: '800+', label: 'sites on the shared architecture*' },
-          { value: '3–5 days → 4–12 hours', label: 'typical time, comparable projects*' },
-          { value: '~1 week → 2–3 days', label: 'premium projects*' },
+          { value: '3–5 days → 4–12\u00A0hours', label: 'typical time, comparable projects*' },
+          { value: '~1 week → 2–3\u00A0days', label: 'premium projects*' },
         ],
         metricsNote: '* Professional estimates. The 800+ figure is the reach of the shared architecture, not a count of sites I built myself.',
         stack: ['LESS', 'CSS', 'Responsive design', 'Documentation'],
@@ -259,9 +259,9 @@ const en: SiteContent = {
     title: 'Capabilities',
     note: 'Grouped by what I do, not by logos.',
     legend: {
-      core: 'Core to my professional experience',
+      core: 'Core experience',
       projects: 'Used in real projects',
-      complementary: 'Complementary knowledge',
+      complementary: 'Complementary',
     },
     groups: [
       {

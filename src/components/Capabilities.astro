@@ -14,8 +14,8 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
 
     <div class="caps">
       {cap.groups.map((g) => (
-        <section class="cap reveal" aria-labelledby={`g-${g.title.replace(/\W+/g, '-')}`}>
-          <h3 id={`g-${g.title.replace(/\W+/g, '-')}`} class="cap__title">{g.title}</h3>
+        <details class="cap reveal" open data-cap>
+          <summary class="cap__sum"><h3 class="cap__title">{g.title}</h3><span class="cap__chev" aria-hidden="true"></span></summary>
           {kinds.map(([k, label]) => {
             const items = (g[k] ?? []) as CapabilityItem[];
             return items.length > 0 && (
@@ -37,7 +37,7 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
               </div>
             );
           })}
-        </section>
+        </details>
       ))}
     </div>
 
@@ -61,7 +61,12 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
 </section>
 <style is:global>
   .caps { display: grid; gap: 36px 28px; border-top: 1px solid var(--color-border-subtle); padding-top: 26px; }
-  .cap__title { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; line-height: 1.2; }
+  .cap__sum { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 14px; }
+  .cap__sum::-webkit-details-marker { display: none; }
+  .cap__title { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .cap__chev { width: 10px; height: 10px; border-right: 1.5px solid var(--color-text-muted); border-bottom: 1.5px solid var(--color-text-muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform var(--dur-quick) var(--ease-out); }
+  .cap[open] .cap__chev { transform: rotate(-135deg) translate(-2px, -2px); }
+  @media (min-width: 768px) { .cap__sum { pointer-events: none; cursor: default; min-height: 0; border-bottom: 0; margin-bottom: 14px; } .cap__chev { display: none; } }
   .cap__set { margin-bottom: 14px; }
   .cap__kind { font-size: 0.625rem; margin-bottom: 4px; }
   .cap__set--core .cap__kind { color: var(--color-accent); }
@@ -69,7 +74,7 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
   .cap__set--core li { color: var(--color-text); }
   .cap__seen { display: inline-flex; gap: 2px; flex: none; }
   .cap__chip { min-width: 28px; min-height: 28px; display: grid; place-items: center; font: 400 0.625rem var(--font-mono); color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 2px; transition: color var(--dur-quick), border-color var(--dur-quick); }
-  @media (pointer: coarse) { .cap__chip { min-width: 44px; min-height: 44px; } }
+  @media (pointer: coarse) { .cap__chip { min-width: 36px; min-height: 36px; } }
   @media (hover: hover) { .cap__chip:hover { color: var(--color-accent); border-color: var(--color-accent); } }
   @media (min-width: 640px) { .caps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .caps { grid-template-columns: repeat(3, 1fr); } }
@@ -95,3 +100,10 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
   }
   @keyframes node-in { from { transform: scale(0); } to { transform: scale(1); } }
 </style>
+<script>
+  // Groups start collapsed on small screens (long lists), open on larger ones. Without JS they stay open.
+  const mq = window.matchMedia('(max-width: 767px)');
+  const apply = () => document.querySelectorAll<HTMLDetailsElement>('[data-cap]').forEach((d) => { d.open = !mq.matches; });
+  apply();
+  mq.addEventListener('change', apply);
+</script>

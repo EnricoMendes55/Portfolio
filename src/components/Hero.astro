@@ -86,10 +86,10 @@ const hasPhoto = Object.keys(photos).length > 0;
   /* Mobile: portrait on top, fading into the page; type below. */
   @media (max-width: 767px) {
     .hero { min-height: 0; }
-    .hero__photo { inset: 0 0 auto 0; width: 100%; height: min(105vw, 460px);
+    .hero__photo { inset: 0 0 auto 0; width: 100%; height: min(96vw, 420px);
       -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 55%); mask-image: linear-gradient(0deg, transparent 0%, #000 55%); }
     .hero__curve, .hero__datum { display: none; }
-    .hero__in { padding-top: calc(min(105vw, 460px) - 64px); }
+    .hero__in { padding-top: calc(min(96vw, 420px) - 48px); }
     .hero__avail { display: flex; position: static; margin-bottom: 14px; order: -1; }
     .hero__title { max-width: 11ch; }
     .hero__proof { flex-direction: column; gap: 4px; } .hero__proof li + li::before { display: none; }

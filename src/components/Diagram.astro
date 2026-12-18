@@ -8,6 +8,7 @@ const bars = [44, 62, 38, 80, 56, 70, 48];
 const line = '0,64 30,52 60,58 90,36 120,42 150,24 180,30';
 ---
 <figure class="diagram">
+  <div class="diagram__scroll" tabindex="0">
   <svg viewBox="0 0 640 380" role="img" aria-label={alt} focusable="false">
     <rect x="0.5" y="0.5" width="639" height="379" fill="#171717" stroke="#46423d"/>
     {kind === 'diagram-architecture' && (
@@ -18,7 +19,7 @@ const line = '0,64 30,52 60,58 90,36 120,42 150,24 180,30';
             <text x="68" y={65 + i * 62} fill="#f0ede7" font-family="Bricolage, sans-serif" font-size="18" font-weight="500">{l}</text>
             <text x="572" y={65 + i * 62} fill="#96938e" text-anchor="end">{layerNote[i]}</text>
             {i < 4 && <path d={`M320 ${84 + i * 62}v14`} stroke="#d0aa73" stroke-width="1.4"/>}
-            {i < 4 && <rect x="316.5" y={94 + i * 62} width="7" height="7" rx="1.5" fill="#f0ede7"/>}
+            {i < 4 && <rect x="316.5" y={87.5 + i * 62} width="7" height="7" rx="1.5" fill="#f0ede7"/>}
           </g>
         ))}
       </g>
@@ -87,7 +88,11 @@ const line = '0,64 30,52 60,58 90,36 120,42 150,24 180,30';
       </g>
     )}
   </svg>
+  </div>
 </figure>
 <style is:global>
   .diagram svg { width: 100%; height: auto; }
+  /* On narrow screens keep the drawing legible and let it scroll sideways inside its own frame. */
+  .diagram__scroll { overflow-x: auto; }
+  @media (max-width: 639px) { .diagram svg { min-width: 560px; } }
 </style>

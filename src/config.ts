@@ -14,7 +14,7 @@ export const SITE = {
    */
   resumePath: null as string | null,
   /** Social share image (1200x630) relative to the site base. null = use no og:image. */
-  ogImagePath: null as string | null,
+  ogImagePath: 'og-image.png' as string | null,
 } as const;
 
 /** Join a path onto the deployed base (works in dev and in production). */

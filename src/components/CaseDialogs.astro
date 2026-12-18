@@ -74,7 +74,7 @@ const cases = content.work.cases;
   .case__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--color-border-subtle); }
   .case__nav { display: flex; align-items: center; gap: 4px; }
   .case__btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-weight: 500; font-size: 0.875rem; color: var(--color-text-secondary); border-radius: 2px; }
-  .case__btn--txt span { display: none; }
+  .case__btn--txt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .case__btn--txt[data-case-next] { display: none; }
   @media (hover: hover) { .case__btn:hover { color: var(--color-text); } }
   .case__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 24px 20px 40px; outline: none; }
@@ -100,7 +100,7 @@ const cases = content.work.cases;
   @media (min-width: 768px) {
     .case__panel { inset: 28px 5vw 0 5vw; }
     .case__bar { padding-left: 24px; }
-    .case__btn--txt span { display: inline; } .case__btn--txt[data-case-next] { display: inline-flex; }
+    .case__btn--txt span { position: static; width: auto; height: auto; overflow: visible; clip: auto; } .case__btn--txt[data-case-next] { display: inline-flex; }
     .case__scroll { padding: 36px 32px 56px; }
     .case__metrics { grid-template-columns: repeat(3, 1fr); }
     .case__metrics > div { border-bottom: 0; border-right: 1px solid var(--color-border-subtle); padding: 16px 20px; }
