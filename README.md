@@ -15,7 +15,11 @@ npm run dev        # http://localhost:4321/Portfolio/
 npm run build      # type-check (astro check) + static build into dist/
 npm run preview    # serve dist/ exactly as GitHub Pages will
 npm run check:release   # fails while placeholders or pending content remain
+npm run test:unit       # Curve Lab easing maths (node:test, no dependency)
+npm run test:e2e        # Playwright + axe against the production build under /Portfolio/
 ```
+
+First run of the e2e suite: `npx playwright install chromium firefox webkit`. Details in `docs/TESTING.md`.
 
 ## Where things live
 
@@ -32,6 +36,17 @@ npm run check:release   # fails while placeholders or pending content remain
 | `scripts/og/` | Source and renderer of the social share image. |
 | `docs/` | Architecture, pending content, legacy URL notes. |
 
+## Engineering notes
+
+- **Static-first.** Astro renders everything to HTML; the only client JavaScript is ~6 KB (header, case dialogs, Curve Lab, reveals). No framework runtime, no third-party scripts, no tracking.
+- **Accessible by construction.** Native `<dialog>` for cases and the mobile menu, visible focus, keyboard alternatives to dragging, `prefers-reduced-motion` honoured in CSS and JS, essential content readable without JavaScript.
+- **Design tokens** live in `src/styles/global.css` (`@theme`): palette, fluid type, spacing, motion durations and easings.
+- **Curve Lab** (`src/scripts/curvelab.ts`) is a working `cubic-bezier` editor; its pure maths is in `src/scripts/easing.ts` and unit-tested.
+- **AI-assisted development.** Built with Claude Code and ChatGPT; every change was reviewed, tested and approved by the author, who owns the decisions.
+- **Intellectual property.** Client and employer work is shown only as descriptions and conceptual diagrams; no proprietary code, data or unauthorised screenshots.
+
+Docs: `docs/ARCHITECTURE.md`, `docs/TESTING.md`, `docs/QA-REPORT.md` (Phase 6 findings and matrix), `docs/PUBLISHING.md` (release and rollback), `docs/CONTENT-PENDING.md`.
+
 ## Deployment
 
-`.github/workflows/deploy.yml` deploys on push to `main` only. Pushing `redesign` never publishes.
+`.github/workflows/deploy.yml` deploys on push to `main` only. Pushing `redesign` never publishes. `.github/workflows/ci.yml` validates every pull request and non-`main` push (build, unit and e2e tests) and has no deploy permission.

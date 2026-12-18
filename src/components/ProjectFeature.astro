@@ -20,7 +20,7 @@ const num = String(n).padStart(2, '0');
         <div><dt class="mono">{f.label}</dt><dd class="body-serif">{f.text}</dd></div>
       ))}
     </dl>
-    <p class="feat__tags" aria-label={ui.stack}>{c.stack.map((s) => <span class="tag">{s}</span>)}</p>
+    <ul class="feat__tags" aria-label={ui.stack}>{c.stack.map((s) => <li class="tag">{s}</li>)}</ul>
     <div class="feat__links">
       <button type="button" class="link" data-case-open={c.slug} aria-haspopup="dialog">{ui.openCase} <span class="btn__arrow btn__arrow--r" aria-hidden="true">→</span></button>
       {c.links.map((l) => <a class="link link--static" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span><span class="sr-only"> {ui.newTab}</span></a>)}
