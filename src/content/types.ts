@@ -125,6 +125,7 @@ export interface SiteContent {
     presets: { name: string; value: [number, number, number, number] }[];
     hint: string;
     keyboardHint: string;
+    legend: string[];
   };
   about: {
     title: string; note: string;

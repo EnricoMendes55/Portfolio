@@ -285,7 +285,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal, .js .reveal::before, .js .reveal--mask > *, .js .reveal--line h2, .js .reveal--line .mono, .js .reveal--line .section-head__note, .js .reveal--stagger > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; stroke-dashoffset: 0 !important; }
+  .js .reveal, .js .reveal::before, .js .reveal--mask > :not(.feat__hit), .js .reveal--line h2, .js .reveal--line .mono, .js .reveal--line .section-head__note, .js .reveal--stagger > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; stroke-dashoffset: 0 !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 

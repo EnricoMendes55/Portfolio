@@ -345,6 +345,7 @@ const en: SiteContent = {
     title: 'The logo is a working easing editor.',
     text: 'Drag the two handles to shape a cubic-bezier curve, watch the motion, copy the CSS. It is the same kind of curve that drives the motion on this site.',
     labels: { x1: 'x1', y1: 'y1', x2: 'x2', y2: 'y2', duration: 'Duration', replay: 'Replay', reset: 'Reset', copyCss: 'Copy CSS', presets: 'Presets' },
+    legend: ['Champagne handles shape the curve.', 'The white line is progress over time.', 'The square moves with exactly this easing.'],
     presets: [
       { name: 'This site', value: [0.16, 1, 0.3, 1] },
       { name: 'Standard', value: [0.4, 0, 0.2, 1] },
@@ -352,7 +353,7 @@ const en: SiteContent = {
       { name: 'Linear', value: [0, 0, 1, 1] },
     ],
     hint: 'Drag the champagne handles.',
-    keyboardHint: 'Or use the number fields below. Arrow keys also move a focused handle.',
+    keyboardHint: 'Or type values in the number fields. Arrow keys also move a focused handle.',
   },
   about: {
     title: 'About',
