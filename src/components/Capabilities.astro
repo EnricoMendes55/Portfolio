@@ -12,7 +12,7 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
   <div class="wrap">
     <SectionHead n="04" id="cap-title" title={cap.title} note={cap.note} />
 
-    <div class="caps">
+    <div class="caps reveal reveal--stagger">
       {cap.groups.map((g) => (
         <details class="cap reveal" open data-cap>
           <summary class="cap__sum"><h3 class="cap__title">{g.title}</h3><span class="cap__chev" aria-hidden="true"></span></summary>
@@ -73,12 +73,12 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
   .cap li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; font-size: 0.9375rem; color: var(--color-text-secondary); }
   .cap__set--core li { color: var(--color-text); }
   .cap__seen { display: inline-flex; gap: 2px; flex: none; }
-  .cap__chip { min-width: 28px; min-height: 28px; display: grid; place-items: center; font: 400 0.625rem var(--font-mono); color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 2px; transition: color var(--dur-quick), border-color var(--dur-quick); }
+  .cap__chip { min-width: 28px; min-height: 28px; display: grid; place-items: center; font: 400 0.6875rem var(--font-mono); color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 2px; transition: color var(--dur-quick), border-color var(--dur-quick); }
   @media (pointer: coarse) { .cap__chip { min-width: 36px; min-height: 36px; } }
   @media (hover: hover) { .cap__chip:hover { color: var(--color-accent); border-color: var(--color-accent); } }
   @media (min-width: 640px) { .caps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .caps { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1280px) { .caps { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1280px) { .caps { grid-template-columns: repeat(5, 1fr); } .cap__title { min-height: 2.4em; } }
 
   .ai { margin-top: clamp(56px, 6vw, 88px); }
   .ai__title { margin: 10px 0 28px; max-width: 26ch; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }

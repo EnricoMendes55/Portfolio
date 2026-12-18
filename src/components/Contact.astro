@@ -7,6 +7,14 @@ const { contact: c, ui } = content;
 const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
 ---
 <section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__curve reveal reveal--draw" aria-hidden="true">
+    <svg viewBox="0 0 520 520" fill="none" focusable="false">
+      <path pathLength="1" d="M30 490C280 490 200 30 490 30" stroke="#f0ede7" stroke-opacity=".16" stroke-width="2"/>
+      <g class="fade"><path d="M30 490H280M490 30H240" stroke="#d0aa73" stroke-opacity=".35"/>
+      <rect x="22" y="482" width="16" height="16" rx="2" fill="#f0ede7" fill-opacity=".3"/><rect x="482" y="22" width="16" height="16" rx="2" fill="#f0ede7" fill-opacity=".3"/>
+      <circle cx="280" cy="490" r="6" fill="#d0aa73" fill-opacity=".55"/><circle cx="240" cy="30" r="6" fill="#d0aa73" fill-opacity=".55"/></g>
+    </svg>
+  </div>
   <div class="wrap">
     <p class="mono mono--accent"><span aria-hidden="true">06 · </span>{c.eyebrow}</p>
     <h2 id="contact-title" class="contact__title">{c.headA} <span class="em-accent">{c.headEm}</span></h2>
@@ -15,7 +23,7 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
       <button type="button" class="btn btn--secondary btn--small" data-copy-btn data-value={c.email} data-copied={ui.copied} data-failed={ui.copyFailed} data-label={ui.copy}><span data-copy-label>{ui.copy}</span></button>
       <span class="mono mono--accent contact__status" role="status" aria-live="polite" data-copy-status></span>
     </div>
-    <ul class="contact__links">
+    <ul class="contact__links reveal reveal--stagger">
       {c.links.map((l) => <li><a class="link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span><span class="sr-only"> {ui.newTab}</span></a></li>)}
       <li>
         {resume ? (
@@ -28,6 +36,11 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
   </div>
 </section>
 <style is:global>
+  .contact { position: relative; overflow: hidden; }
+  .contact__curve { position: absolute; right: var(--gutter); top: 50%; width: min(38vw, 480px); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; display: none; }
+  .contact__curve svg { width: 100%; height: 100%; }
+  @media (min-width: 1024px) { .contact__curve { display: block; } }
+  .contact > .wrap { position: relative; }
   .contact { padding-block: clamp(5rem, 3rem + 8vw, 9rem); }
   .contact__title { margin-top: 22px; max-width: 14ch; font-size: clamp(2.75rem, 1.2rem + 7vw, 6.25rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; font-variation-settings: 'opsz' 96; }
   .contact__title .em-accent { font-size: 1.04em; }

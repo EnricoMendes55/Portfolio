@@ -28,6 +28,7 @@ export function initCurveLab(root: HTMLElement): void {
   const def: number[] = JSON.parse(root.dataset.default!);
   let v = [...def]; // x1 y1 x2 y2
   let anim: Animation | null = null;
+  let run = 0; // generation counter: a new replay cancels the previous dot loop
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = () => `cubic-bezier(${v.map((n) => round2(n)).join(', ')})`;
 
@@ -52,13 +53,14 @@ export function initCurveLab(root: HTMLElement): void {
   const trackWidth = () => root.querySelector<HTMLElement>('.lab__track')!.clientWidth - box.offsetWidth;
   function play() {
     anim?.cancel();
+    const id = ++run;
     const d = Number(dur.value);
     if (reduce()) { box.style.transform = box.style.transform.includes('translateX(0') || !box.style.transform ? `translateX(${trackWidth()}px)` : 'translateX(0px)'; return; }
     anim = box.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${trackWidth()}px)` }], { duration: d, easing: css(), fill: 'both' });
     // The dot on the graph follows the real eased progress, so the curve and the motion stay linked.
     const start = performance.now();
     const tick = (now: number) => {
-      if (!anim) return;
+      if (!anim || id !== run) return;
       const p = clamp((now - start) / d, 0, 1);
       const eased = (anim.effect as KeyframeEffect).getComputedTiming().progress ?? p;
       dot.setAttribute('cx', String(px(p)));
@@ -76,6 +78,7 @@ export function initCurveLab(root: HTMLElement): void {
 
   // Dragging (pointer events cover mouse, touch and pen).
   handles.forEach((h, i) => {
+    h.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }); // no page scroll while dragging a handle
     h.addEventListener('pointerdown', (e) => { h.setPointerCapture(e.pointerId); h.dataset.drag = '1'; e.preventDefault(); });
     h.addEventListener('pointermove', (e) => {
       if (h.dataset.drag !== '1') return;
@@ -104,9 +107,16 @@ export function initCurveLab(root: HTMLElement): void {
     h.addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow') && !reduce()) play(); });
   });
 
-  fields.forEach((f, i) => f.addEventListener('input', () => { const n = parseFloat(f.value); if (!Number.isNaN(n)) { const next = [...v]; next[i] = n; setV(next, false); } }));
-  fields.forEach((f) => f.addEventListener('change', () => { render(); if (!reduce()) play(); }));
-  presets.forEach((p) => p.addEventListener('click', () => setV(JSON.parse(p.dataset.preset!))));
+  // Text fields accept "0.7" or "0,7"; out-of-range values are clamped on commit and flagged while typing.
+  const parse = (t: string) => parseFloat(t.replace(',', '.'));
+  fields.forEach((f, i) => f.addEventListener('input', () => {
+    const n = parse(f.value);
+    f.setAttribute('aria-invalid', String(Number.isNaN(n)));
+    if (!Number.isNaN(n)) { const next = [...v]; next[i] = n; setV(next, false); }
+  }));
+  fields.forEach((f) => f.addEventListener('change', () => { f.setAttribute('aria-invalid', 'false'); f.value = String(round2(v[fields.indexOf(f)])); render(); if (!reduce()) play(); }));
+  presets.forEach((p) => p.addEventListener('click', () => { setV(JSON.parse(p.dataset.preset!)); status.textContent = `${p.textContent}: ${css()}`; }));
+  q('[data-reset]').addEventListener('click', () => { dur.value = '800'; durOut.textContent = '800 ms'; setV(def); status.textContent = `Reset: ${css()}`; });
   q('[data-replay]').addEventListener('click', play);
   dur.addEventListener('input', () => { durOut.textContent = `${dur.value} ms`; });
 

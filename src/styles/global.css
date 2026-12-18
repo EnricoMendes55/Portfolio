@@ -124,6 +124,13 @@
   --dur-base: 320ms;
   --dur-enter: 600ms;
   --dur-hero: 1100ms;
+  --dur-line: 900ms;
+
+  /* Motion language: distances and rhythm. Feedback <=200ms, reveals 600ms, editorial 900ms+. */
+  --dist-sm: 8px;
+  --dist-md: 16px;
+  --dist-lg: 32px;
+  --stagger: 70ms;
 
   /* Fluid type scale */
   --fs-display: clamp(2rem, 1.1rem + 6vw, 5.75rem);
@@ -225,7 +232,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .section-head {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
-  border-top: 1px solid var(--color-border-subtle);
+  position: relative;
   padding-top: 18px; margin-bottom: clamp(2rem, 1rem + 3vw, 3rem);
 }
 .section-head h2 {
@@ -236,6 +243,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-family: var(--font-serif); font-style: italic;
   font-size: 1.125rem; color: var(--color-text-muted);
 }
+/* Editorial rule: drawn left to right when the section arrives. */
+.section-head::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-border-subtle); transform-origin: left; }
 @media (max-width: 767px) { .section-head__note { margin-left: 0; flex-basis: 100%; } }
 
 .tag {
@@ -247,15 +256,36 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin: 0 6px 6px 0;
 }
 
-/* Scroll reveal: content is visible by default; only hidden when JS enables it. */
-.js .reveal { opacity: 0; transform: translateY(8px); }
-.js .reveal.is-in {
-  opacity: 1; transform: none;
-  transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
-}
+/* Scroll reveals. Content is visible by default; only hidden when JS enables it (.js).
+   Variants: rise (default) · line (rule draws, title rises) · mask (image wipes in) · stagger (children cascade) · rail (vertical rule) · draw (SVG stroke). */
+.js .reveal { opacity: 0; transform: translateY(var(--dist-md)); }
+.js .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); }
+
+.js .reveal--line, .js .reveal--mask, .js .reveal--stagger, .js .reveal--rail, .js .reveal--draw { opacity: 1; transform: none; }
+.js .reveal--line::before { transform: scaleX(0); }
+.js .reveal--line h2, .js .reveal--line .mono, .js .reveal--line .section-head__note { opacity: 0; transform: translateY(var(--dist-md)); }
+.js .reveal--line.is-in::before { transform: none; transition: transform var(--dur-line) var(--ease-out); }
+.js .reveal--line.is-in h2, .js .reveal--line.is-in .mono, .js .reveal--line.is-in .section-head__note { opacity: 1; transform: none; transition: opacity var(--dur-enter) var(--ease-out) 120ms, transform var(--dur-enter) var(--ease-out) 120ms; }
+.js .reveal--line.is-in .section-head__note { transition-delay: 260ms; }
+
+/* The clip goes on the children: an observed element that is itself fully clipped never reports as intersecting. */
+.js .reveal--mask > * { clip-path: inset(0 0 100% 0); }
+.js .reveal--mask.is-in > * { clip-path: inset(0); transition: clip-path var(--dur-line) var(--ease-out); }
+
+.js .reveal--stagger > * { opacity: 0; transform: translateY(var(--dist-md)); }
+.js .reveal--stagger.is-in > * { opacity: 1; transform: none; transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger) + 80ms); }
+
+.js .reveal--rail::before { transform: scaleY(0); }
+.js .reveal--rail.is-in::before { transform: none; transition: transform 1200ms var(--ease-out); }
+
+.js .reveal--draw path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .reveal--draw .fade { opacity: 0; }
+.js .reveal--draw.is-in path[pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1600ms var(--ease-out); }
+.js .reveal--draw.is-in .fade { opacity: 1; transition: opacity 600ms var(--ease-out) 900ms; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal, .js .reveal.is-in { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .reveal::before, .js .reveal--mask > *, .js .reveal--line h2, .js .reveal--line .mono, .js .reveal--line .section-head__note, .js .reveal--stagger > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; stroke-dashoffset: 0 !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 

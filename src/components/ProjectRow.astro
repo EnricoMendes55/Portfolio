@@ -15,14 +15,17 @@ const { c, n } = Astro.props;
   </button>
 </li>
 <style is:global>
-  .row { width: 100%; text-align: left; display: grid; grid-template-columns: 28px 1fr 32px; gap: 4px 14px; align-items: center; min-height: 64px; padding: 20px 0; border-top: 1px solid var(--color-border-subtle);
+  .row { position: relative; width: 100%; text-align: left; display: grid; grid-template-columns: 28px 1fr 32px; gap: 4px 14px; align-items: center; min-height: 64px; padding: 20px 0; border-top: 1px solid var(--color-border-subtle);
     transition: background-color var(--dur-quick) var(--ease-out), padding var(--dur-quick) var(--ease-out); }
+  .row::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+  .row:focus-visible::before { transform: none; }
   .row__n { grid-row: 1; }
   .row__title { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
   .row__body { grid-column: 2; grid-row: 2; display: grid; gap: 6px; }
   .row__sum { font-size: 1rem; }
   .row__arrow { grid-column: 3; grid-row: 1 / span 2; font-size: 1.25rem; color: var(--color-text-muted); transition: transform var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out); }
   @media (hover: hover) {
+    .row:hover::before { transform: none; }
     .row:hover { background: var(--color-surface-raised); padding-inline: 20px; }
     .row:hover .row__arrow { color: var(--color-accent); transform: translateX(4px); }
   }

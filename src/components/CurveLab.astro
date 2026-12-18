@@ -20,7 +20,7 @@ const def = [0.7, 0, 0.3, 1];
       {(['x1', 'y1', 'x2', 'y2'] as const).map((k) => (
         <label>
           <span class="mono">{c.labels[k]}</span>
-          <input type="number" inputmode="decimal" step="0.01" data-field={k} min={k.startsWith('x') ? 0 : -0.33} max={k.startsWith('x') ? 1 : 1.33} />
+          <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-field={k} aria-describedby="lab-range" />
         </label>
       ))}
     </div>
@@ -28,6 +28,7 @@ const def = [0.7, 0, 0.3, 1];
     <div class="lab__out">
       <code data-css>cubic-bezier(0.7, 0, 0.3, 1)</code>
       <button type="button" class="btn btn--secondary btn--small" data-copy-css><span data-copy-css-label>{c.labels.copyCss}</span></button>
+      <span id="lab-range" class="sr-only">x between 0 and 1, y between -0.33 and 1.33.</span>
       <span class="sr-only" role="status" aria-live="polite" data-lab-status></span>
     </div>
   </div>
@@ -36,16 +37,17 @@ const def = [0.7, 0, 0.3, 1];
     <svg class="lab__svg" viewBox="0 0 400 400" data-svg role="group" aria-label={c.title}>
       <rect x="80" y="80" width="240" height="240" fill="none" stroke="#2e2c2a"/>
       <path d="M80 200H320M200 80V320" stroke="#2e2c2a" stroke-dasharray="2 4"/>
+      <path d="M80 320 320 80" stroke="#46423d" stroke-dasharray="1 5"/>
       <path data-t1 stroke="#d0aa73" stroke-width="1.4" d="M80 320H200"/>
       <path data-t2 stroke="#d0aa73" stroke-width="1.4" d="M320 80H200"/>
       <path data-curve fill="none" stroke="#f0ede7" stroke-width="4" d="M80 320C200 320 120 80 320 80"/>
       <rect x="76.5" y="316.5" width="7" height="7" rx="1.5" fill="#f0ede7"/>
       <rect x="316.5" y="76.5" width="7" height="7" rx="1.5" fill="#f0ede7"/>
       <circle data-dot r="4.5" fill="#d0aa73" cx="80" cy="320"/>
-      <g data-h="1" class="lab__h" tabindex="0" role="slider" aria-label={`Handle 1`} aria-valuemin="0" aria-valuemax="1">
+      <g data-h="1" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label="Handle 1" aria-valuemin="0" aria-valuemax="1">
         <circle class="hit" r="24" fill="transparent"/><circle class="knob" r="8" fill="#d0aa73"/>
       </g>
-      <g data-h="2" class="lab__h" tabindex="0" role="slider" aria-label={`Handle 2`} aria-valuemin="0" aria-valuemax="1">
+      <g data-h="2" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label="Handle 2" aria-valuemin="0" aria-valuemax="1">
         <circle class="hit" r="24" fill="transparent"/><circle class="knob" r="8" fill="#d0aa73"/>
       </g>
     </svg>
@@ -57,7 +59,10 @@ const def = [0.7, 0, 0.3, 1];
         <input type="range" min="200" max="2000" step="100" value="800" data-dur />
         <output class="mono" data-dur-out>800 ms</output>
       </label>
-      <button type="button" class="btn btn--secondary btn--small" data-replay>{c.labels.replay} <span aria-hidden="true">↻</span></button>
+      <div class="lab__btns">
+        <button type="button" class="btn btn--secondary btn--small" data-reset>{c.labels.reset}</button>
+        <button type="button" class="btn btn--primary btn--small" data-replay>{c.labels.replay} <span aria-hidden="true">↻</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -85,6 +90,9 @@ const def = [0.7, 0, 0.3, 1];
   .lab__track { position: relative; height: 28px; margin-top: 18px; border-bottom: 1px solid var(--color-border); }
   .lab__track i { position: absolute; left: 0; top: 4px; width: 20px; height: 20px; background: var(--color-accent); border-radius: 2px; }
   .lab__ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .lab__btns { display: flex; gap: 8px; }
+  .lab__fields input:focus-visible { outline-offset: 1px; }
+  .lab__fields input[aria-invalid="true"] { border-color: var(--color-danger); }
   .lab__dur { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
   .lab__dur input { flex: 1; min-height: 44px; accent-color: var(--color-accent); }
   @media (min-width: 900px) { .lab { grid-template-columns: 1fr 1fr; } .lab__stage { border-top: 0; border-left: 1px solid var(--color-border-subtle); } }
