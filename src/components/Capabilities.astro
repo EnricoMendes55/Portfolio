@@ -1,0 +1,97 @@
+---
+import SectionHead from './SectionHead.astro';
+import CurveLab from './CurveLab.astro';
+import type { SiteContent, CapabilityItem } from '@/content/types';
+interface Props { content: SiteContent }
+const { content } = Astro.props;
+const { capabilities: cap, work, ui } = content;
+const caseNo = (slug: string) => work.cases.findIndex((c) => c.slug === slug) + 1;
+const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['complementary', cap.legend.complementary]] as const;
+---
+<section class="section" id="capabilities" aria-labelledby="cap-title">
+  <div class="wrap">
+    <SectionHead n="04" id="cap-title" title={cap.title} note={cap.note} />
+
+    <div class="caps">
+      {cap.groups.map((g) => (
+        <section class="cap reveal" aria-labelledby={`g-${g.title.replace(/\W+/g, '-')}`}>
+          <h3 id={`g-${g.title.replace(/\W+/g, '-')}`} class="cap__title">{g.title}</h3>
+          {kinds.map(([k, label]) => {
+            const items = (g[k] ?? []) as CapabilityItem[];
+            return items.length > 0 && (
+              <div class={`cap__set cap__set--${k}`}>
+                <p class="mono cap__kind">{label}</p>
+                <ul>
+                  {items.map((it) => (
+                    <li>
+                      <span>{it.name}</span>
+                      {it.seenIn && (
+                        <span class="cap__seen">
+                          <span class="sr-only">{ui.seenIn}</span>
+                          {it.seenIn.map((s) => <button type="button" class="cap__chip" data-case-open={s} aria-haspopup="dialog" aria-label={`${ui.seenIn}: ${work.cases[caseNo(s) - 1]?.title}`}>{String(caseNo(s)).padStart(2, '0')}</button>)}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+
+    <div class="ai reveal">
+      <p class="mono">{cap.ai.eyebrow}</p>
+      <h3 class="ai__title">{cap.ai.title}</h3>
+      <ol class="ai__steps">
+        {cap.ai.steps.map((s, i) => (
+          <li style={`--i:${i}`}>
+            <i aria-hidden="true" class:list={{ 'is-key': i === 3 }}></i>
+            <span class="ai__name">{s.name}</span>
+            <span class="mono mono--plain">{s.detail}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mono mono--plain ai__tools">{cap.ai.tools}</p>
+    </div>
+
+    <CurveLab content={content} />
+  </div>
+</section>
+<style is:global>
+  .caps { display: grid; gap: 36px 28px; border-top: 1px solid var(--color-border-subtle); padding-top: 26px; }
+  .cap__title { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; line-height: 1.2; }
+  .cap__set { margin-bottom: 14px; }
+  .cap__kind { font-size: 0.625rem; margin-bottom: 4px; }
+  .cap__set--core .cap__kind { color: var(--color-accent); }
+  .cap li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; font-size: 0.9375rem; color: var(--color-text-secondary); }
+  .cap__set--core li { color: var(--color-text); }
+  .cap__seen { display: inline-flex; gap: 2px; flex: none; }
+  .cap__chip { min-width: 28px; min-height: 28px; display: grid; place-items: center; font: 400 0.625rem var(--font-mono); color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 2px; transition: color var(--dur-quick), border-color var(--dur-quick); }
+  @media (pointer: coarse) { .cap__chip { min-width: 44px; min-height: 44px; } }
+  @media (hover: hover) { .cap__chip:hover { color: var(--color-accent); border-color: var(--color-accent); } }
+  @media (min-width: 640px) { .caps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .caps { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1280px) { .caps { grid-template-columns: repeat(5, 1fr); } }
+
+  .ai { margin-top: clamp(56px, 6vw, 88px); }
+  .ai__title { margin: 10px 0 28px; max-width: 26ch; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+  .ai__steps { display: grid; gap: 0; position: relative; }
+  .ai__steps li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 30px; border-left: 1px solid var(--color-border); margin-left: 5px; }
+  .ai__steps i { position: absolute; left: -6px; top: 4px; width: 11px; height: 11px; background: var(--color-text); border-radius: 2px; }
+  .ai__steps li:nth-child(even) i { border-radius: 50%; }
+  .ai__steps i.is-key { background: var(--color-accent); }
+  .ai__name { font-weight: 500; font-size: 1.0625rem; }
+  .ai__tools { margin-top: 22px; max-width: 70ch; }
+  @media (min-width: 900px) {
+    .ai__steps { grid-template-columns: repeat(8, 1fr); }
+    .ai__steps li { padding: 24px 12px 0 0; border-left: 0; margin-left: 0; border-top: 1px solid var(--color-border); }
+    .ai__steps i { left: 0; top: -6px; }
+    .ai__steps li > .mono { font-size: 0.6875rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .ai.reveal.is-in .ai__steps i { animation: node-in 360ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms + 200ms); }
+  }
+  @keyframes node-in { from { transform: scale(0); } to { transform: scale(1); } }
+</style>

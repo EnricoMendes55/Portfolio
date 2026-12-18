@@ -1,0 +1,13 @@
+---
+import Shot from './Shot.astro';
+import Diagram from './Diagram.astro';
+import type { CaseContent } from '@/content/types';
+interface Props { c: CaseContent; eager?: boolean; sizes?: string }
+const { c, eager = false, sizes } = Astro.props;
+const label = c.visualNote;
+---
+{c.visual === 'shot-realestate' || c.visual === 'shot-tech' ? (
+  <Shot slug={c.slug} frameUrl={c.frameUrl ?? ''} alt={c.visualAlt} kind={c.visual === 'shot-tech' ? 'tech' : 'realestate'} placeholderLabel={label} eager={eager} sizes={sizes} />
+) : (
+  <Diagram kind={c.visual} alt={c.visualAlt} />
+)}

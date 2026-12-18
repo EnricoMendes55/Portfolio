@@ -1,0 +1,109 @@
+---
+import Logo from './Logo.astro';
+import LanguageMenu from './LanguageMenu.astro';
+import { SITE, withBase } from '@/config';
+import type { SiteContent } from '@/content/types';
+import type { LocaleCode } from '@/i18n/locales';
+interface Props { content: SiteContent; locale: LocaleCode }
+const { content, locale } = Astro.props;
+const { ui } = content;
+const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
+---
+<header class="hdr" data-header>
+  <div class="hdr__in wrap">
+    <a class="hdr__logo" href="#top" aria-label="EMV, back to top"><Logo height={28} animated /></a>
+    <nav class="hdr__nav" aria-label={ui.navLabel}>
+      {ui.nav.map((n) => <a href={`#${n.id}`} data-nav={n.id}>{n.label}</a>)}
+    </nav>
+    <div class="hdr__tools">
+      <LanguageMenu content={content} locale={locale} id="lang-d" />
+      {resume ? (
+        <a class="btn btn--secondary btn--small hdr__resume" href={resume} download>{ui.resume} <span aria-hidden="true">↓</span></a>
+      ) : (
+        <span class="btn btn--secondary btn--small hdr__resume" aria-disabled="true" title={ui.resumeSoonNote}>{ui.resume} <span class="btn__soon">{ui.languageSoon}</span></span>
+      )}
+      <button type="button" class="hdr__burger" data-menu-open aria-haspopup="dialog" aria-label={ui.menuOpen}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" data-menu aria-label={ui.navLabel}>
+  <div class="menu__bar">
+    <Logo height={24} />
+    <button type="button" class="menu__close" data-menu-close aria-label={ui.menuClose}>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+  </div>
+  <nav class="menu__nav" aria-label={ui.navLabel}>
+    {ui.nav.map((n, i) => (
+      <a href={`#${n.id}`} data-menu-link>
+        <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+        <span class="menu__label">{n.label}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="menu__foot">
+    <LanguageMenu content={content} locale={locale} id="lang-m" align="left" />
+    {resume ? (
+      <a class="btn btn--secondary" href={resume} download>{ui.resume} ↓</a>
+    ) : (
+      <span class="btn btn--secondary" aria-disabled="true">{ui.resume} <span class="btn__soon">{ui.languageSoon}</span></span>
+    )}
+  </div>
+</dialog>
+
+<style is:global>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--header-h); border-bottom: 1px solid transparent; background: transparent;
+    transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+  .hdr[data-scrolled="true"] { background: rgb(16 16 16 / 0.92); border-bottom-color: var(--color-border-subtle); }
+  @supports (backdrop-filter: blur(1px)) { .hdr[data-scrolled="true"] { background: rgb(16 16 16 / 0.82); backdrop-filter: blur(12px); } }
+  .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .hdr__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .hdr__nav { display: none; }
+  .hdr__tools { display: flex; align-items: center; gap: 10px; }
+  .hdr__resume { display: none; }
+  .hdr__burger { width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 6px; }
+  .hdr__burger span { display: block; height: 1.5px; background: var(--color-text); }
+  .hdr__burger span:first-child { width: 22px; } .hdr__burger span:last-child { width: 14px; transition: width var(--dur-quick) var(--ease-out); }
+  @media (hover: hover) { .hdr__burger:hover span:last-child { width: 22px; } }
+  .hdr .lang { display: none; }
+  @media (min-width: 1024px) {
+    .hdr__nav { display: flex; align-items: center; gap: 30px; margin-left: auto; margin-right: 12px; }
+    .hdr__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 0.875rem; color: var(--color-text-secondary); transition: color var(--dur-quick) var(--ease-out); }
+    .hdr__nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .hdr__nav a::before { content: ''; position: absolute; left: -10px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; background: var(--color-accent); border-radius: 1px; opacity: 0; transition: opacity var(--dur-quick) var(--ease-out); }
+    .hdr__nav a[aria-current="true"] { color: var(--color-text); }
+    .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
+    .hdr__nav a[aria-current="true"]::before { opacity: 1; }
+    @media (hover: hover) { .hdr__nav a:hover { color: var(--color-text); } .hdr__nav a:hover::after { transform: scaleX(1); } }
+    .hdr .lang { display: block; }
+    .hdr__resume { display: inline-flex; }
+    .hdr__burger { display: none; }
+    .hdr__tools { gap: 18px; }
+  }
+
+  /* Mobile menu sheet */
+  .menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu::backdrop { background: var(--color-ink); }
+  .menu__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 var(--gutter); border-bottom: 1px solid var(--color-border-subtle); }
+  .menu__close { width: 44px; height: 44px; display: grid; place-items: center; margin-right: -10px; }
+  .menu__nav { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--gutter); }
+  .menu__nav a { display: flex; align-items: baseline; gap: 18px; min-height: 64px; border-bottom: 1px solid var(--color-border-subtle); padding: 12px 0; }
+  .menu__label { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; }
+  .menu__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border-subtle); }
+  .menu .lang__list { top: auto; bottom: calc(100% + 6px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu__nav a { animation: menu-in var(--dur-enter) var(--ease-out) both; }
+    .menu[open] .menu__nav a:nth-child(2) { animation-delay: 40ms; } .menu[open] .menu__nav a:nth-child(3) { animation-delay: 80ms; }
+    .menu[open] .menu__nav a:nth-child(4) { animation-delay: 120ms; } .menu[open] .menu__nav a:nth-child(5) { animation-delay: 160ms; }
+  }
+  @keyframes menu-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+
+<script>
+  import { initHeader } from '@/scripts/header';
+  initHeader();
+</script>

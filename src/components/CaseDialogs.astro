@@ -1,0 +1,132 @@
+---
+import CaseVisual from './CaseVisual.astro';
+import type { SiteContent } from '@/content/types';
+interface Props { content: SiteContent }
+const { content } = Astro.props;
+const { ui } = content;
+const cases = content.work.cases;
+---
+{cases.map((c, i) => (
+  <dialog class="case" data-case={c.slug} data-index={i} aria-labelledby={`dlg-${c.slug}`}>
+    <div class="case__panel">
+      <div class="case__bar">
+        <p class="mono mono--accent">{ui.caseOf.replace('{n}', String(i + 1)).replace('{total}', String(cases.length))} · {c.kind === 'featured' ? ui.featured : ui.engineering}</p>
+        <div class="case__nav">
+          <button type="button" class="case__btn case__btn--txt" data-case-prev>← <span>{ui.prevCase}</span></button>
+          <button type="button" class="case__btn case__btn--txt" data-case-next><span>{ui.nextCase}</span> →</button>
+          <button type="button" class="case__btn case__close" data-case-close aria-label={ui.closeCase}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="case__scroll" data-case-scroll tabindex="-1">
+        <div class="case__grid">
+          <nav class="case__index" aria-label={ui.caseNav}>
+            <p class="mono">{ui.onThisCase}</p>
+            <ul>
+              <li><a href={`#${c.slug}-overview`} data-index-link><i></i>{ui.overview}</a></li>
+              {c.sections.map((s) => <li><a href={`#${c.slug}-${s.id}`} data-index-link><i></i>{s.title}</a></li>)}
+              {c.stack.length > 0 && <li><a href={`#${c.slug}-stack`} data-index-link><i></i>{ui.stack}</a></li>}
+            </ul>
+          </nav>
+          <div class="case__main">
+            <section id={`${c.slug}-overview`} data-section>
+              <p class="mono mono--accent">{c.org}</p>
+              <h2 id={`dlg-${c.slug}`} class="case__title">{c.title}</h2>
+              <p class="body-serif case__lead">{c.summary}</p>
+              {c.metrics && (
+                <div class="case__metrics">
+                  {c.metrics.map((m) => <div><p class="case__mv">{m.value}</p><p class="mono mono--plain">{m.label}</p></div>)}
+                </div>
+              )}
+              {c.metricsNote && <p class="mono mono--plain case__mnote">{c.metricsNote}</p>}
+              <div class="case__visual">
+                <CaseVisual c={c} sizes="(min-width: 1024px) 760px, 92vw" />
+                <p class="mono mono--plain case__vnote">{c.visualNote}</p>
+              </div>
+            </section>
+            {c.sections.map((s) => (
+              <section id={`${c.slug}-${s.id}`} data-section>
+                <h3 class="case__h">{s.title}</h3>
+                {s.paragraphs?.map((p) => <p class="body-serif">{p}</p>)}
+                {s.bullets && <ul class="case__list">{s.bullets.map((b) => <li class="body-serif">{b}</li>)}</ul>}
+              </section>
+            ))}
+            <section id={`${c.slug}-stack`} data-section>
+              <h3 class="case__h">{ui.stack}</h3>
+              <p>{c.stack.map((s) => <span class="tag">{s}</span>)}</p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="case__foot">
+        <button type="button" class="btn btn--secondary" data-case-next>{ui.nextCase} →</button>
+        {c.links[0] && <a class="btn btn--primary" href={c.links[0].href} target="_blank" rel="noopener noreferrer">{ui.liveSite} <span aria-hidden="true">↗</span><span class="sr-only"> {ui.newTab}</span></a>}
+      </div>
+    </div>
+  </dialog>
+))}
+<style is:global>
+  .case { padding: 0; border: 0; background: transparent; color: var(--color-text); max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; inset: 0; overflow: hidden; }
+  .case:not([open]) { display: none; }
+  .case::backdrop { background: rgb(10 10 10 / .88); }
+  .case__panel { position: absolute; inset: 34px 0 0 0; display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; }
+  .case__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--color-border-subtle); }
+  .case__nav { display: flex; align-items: center; gap: 4px; }
+  .case__btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-weight: 500; font-size: 0.875rem; color: var(--color-text-secondary); border-radius: 2px; }
+  .case__btn--txt span { display: none; }
+  .case__btn--txt[data-case-next] { display: none; }
+  @media (hover: hover) { .case__btn:hover { color: var(--color-text); } }
+  .case__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 24px 20px 40px; outline: none; }
+  .case__grid { max-width: 1040px; margin-inline: auto; display: grid; gap: 24px; }
+  .case__index { display: none; }
+  .case__main > section { margin-bottom: 36px; }
+  .case__main > section:not(:first-child) { border-top: 1px solid var(--color-border-subtle); padding-top: 22px; }
+  .case__title { margin: 12px 0 14px; font-size: clamp(2rem, 1.2rem + 3.2vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
+  .case__lead { font-size: var(--fs-lead); max-width: 40ch; margin-bottom: 24px; }
+  .case__metrics { display: grid; border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 10px; }
+  .case__metrics > div { padding: 14px 4px; border-bottom: 1px solid var(--color-border-subtle); }
+  .case__metrics > div:last-child { border-bottom: 0; }
+  .case__mv { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.125rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 4px; }
+  .case__mnote { margin-bottom: 24px; }
+  .case__visual { margin-top: 24px; } .case__vnote { margin-top: 10px; font-size: 0.6875rem; }
+  .case__h { font-size: 0.75rem; font-family: var(--font-mono); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 12px; }
+  .case__main .body-serif + .body-serif { margin-top: 12px; }
+  .case__list { display: grid; gap: 8px; } .case__list li { padding-left: 18px; position: relative; }
+  .case__list li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--color-accent); border-radius: 1px; }
+  .case__foot { flex: none; display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border-subtle); background: var(--color-surface); }
+  .case__foot .btn { flex: 1; min-height: 52px; font-size: 0.875rem; }
+
+  @media (min-width: 768px) {
+    .case__panel { inset: 28px 5vw 0 5vw; }
+    .case__bar { padding-left: 24px; }
+    .case__btn--txt span { display: inline; } .case__btn--txt[data-case-next] { display: inline-flex; }
+    .case__scroll { padding: 36px 32px 56px; }
+    .case__metrics { grid-template-columns: repeat(3, 1fr); }
+    .case__metrics > div { border-bottom: 0; border-right: 1px solid var(--color-border-subtle); padding: 16px 20px; }
+    .case__metrics > div:last-child { border-right: 0; }
+    .case__foot { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .case__grid { grid-template-columns: 180px 1fr; gap: 56px; }
+    .case__index { display: block; position: sticky; top: 0; align-self: start; }
+    .case__index ul { margin-top: 14px; }
+    .case__index a { display: flex; align-items: center; gap: 10px; min-height: 36px; font-weight: 500; font-size: 0.875rem; color: var(--color-text-muted); transition: color var(--dur-quick); }
+    .case__index a i { width: 8px; height: 8px; border-radius: 1px; border: 1px solid var(--color-border); transition: background-color var(--dur-quick), border-color var(--dur-quick); }
+    .case__index a[aria-current="true"] { color: var(--color-text); }
+    .case__index a[aria-current="true"] i { background: var(--color-accent); border-color: var(--color-accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case { transition: opacity var(--dur-base) var(--ease-out), display var(--dur-base) allow-discrete, overlay var(--dur-base) allow-discrete; opacity: 0; }
+    .case[open] { opacity: 1; }
+    .case .case__panel { transition: transform var(--dur-base) var(--ease-out); transform: translateY(24px); }
+    .case[open] .case__panel { transform: none; }
+    .case::backdrop { transition: opacity var(--dur-base) var(--ease-out); opacity: 0; }
+    .case[open]::backdrop { opacity: 1; }
+    @starting-style { .case[open] { opacity: 0; } .case[open] .case__panel { transform: translateY(24px); } .case[open]::backdrop { opacity: 0; } }
+  }
+</style>
+<script>
+  import { initCases } from '@/scripts/cases';
+  initCases();
+</script>

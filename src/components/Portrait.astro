@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+/**
+ * Portrait slot. If a real photo exists at src/assets/photo/<variant>.(jpg|png|webp|avif) it is
+ * optimized and used; otherwise a neutral, clearly-labelled placeholder (not a real person) with
+ * the same proportions is rendered, so the composition can be reviewed before the final photo.
+ */
+interface Props { variant: 'hero' | 'about'; alt: string; priority?: boolean }
+const { variant, alt, priority = false } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photo/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const match = Object.entries(photos).find(([p]) => p.split('/').pop()!.startsWith(`${variant}.`));
+const photo = match?.[1].default;
+---
+{photo ? (
+  <Image src={photo} alt={alt} class="portrait__img" widths={[480, 800, 1200]} sizes={variant === 'hero' ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 330px, 80vw'} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+) : (
+  <svg class="portrait__ph" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" data-placeholder>
+    <defs>
+      <radialGradient id={`glow-${variant}`} cx="62%" cy="42%" r="55%"><stop offset="0" stop-color="#d0aa73" stop-opacity=".16"/><stop offset="1" stop-color="#d0aa73" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="560" fill="#141210"/>
+    <rect width="400" height="560" fill={`url(#glow-${variant})`}/>
+    <path d="M10 560C20 440 90 400 150 382H250C310 400 380 440 390 560Z" fill="#1b1613"/>
+    <path d="M165 340h70v55q-35 18-70 0Z" fill="#241d18"/>
+    <ellipse cx="200" cy="238" rx="76" ry="96" fill="#2b231d"/>
+    <path d="M122 220C118 130 170 100 205 104C250 106 284 140 278 222C270 170 240 150 200 152C160 152 130 172 122 220Z" fill="#0d0b0a"/>
+    <g fill="none" stroke="#4a3d33" stroke-width="3"><rect x="140" y="222" width="52" height="38" rx="14"/><rect x="208" y="222" width="52" height="38" rx="14"/><path d="M192 238h16"/></g>
+    <path d="M280 226C284 300 262 340 236 392" fill="none" stroke="#d0aa73" stroke-width="2" opacity=".45"/>
+  </svg>
+)}
+<style is:global>
+  .portrait__img, .portrait__ph { width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; }
+</style>

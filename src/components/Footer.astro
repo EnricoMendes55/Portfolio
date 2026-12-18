@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+import LanguageMenu from './LanguageMenu.astro';
+import type { SiteContent } from '@/content/types';
+import type { LocaleCode } from '@/i18n/locales';
+interface Props { content: SiteContent; locale: LocaleCode }
+const { content, locale } = Astro.props;
+---
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <Logo height={22} />
+    <LanguageMenu content={content} locale={locale} id="lang-f" align="left" />
+    <p class="mono mono--plain">{content.footer.rights}</p>
+    <a class="link link--static" href="#top">{content.ui.backToTop} <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<style is:global>
+  .ftr { border-top: 1px solid var(--color-border-subtle); padding-block: 22px; }
+  .ftr__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .ftr .lang__list { top: auto; bottom: calc(100% + 6px); }
+</style>
