@@ -100,13 +100,7 @@ const hasPhoto = Object.keys(photos).length > 0;
     .hero__title { max-width: 12ch; }
     .hero__lead { max-width: 30ch; }
   }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .hero { min-height: 0; }
-    .hero__photo { inset: 0 0 auto 0; width: 100%; height: 440px;
-      -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 60%); mask-image: linear-gradient(0deg, transparent 0%, #000 60%); }
-    .hero__in { padding-top: 330px; } .hero__datum { display: none; }
-    .hero__title { max-width: 14ch; font-size: clamp(3.25rem, 8vw, 4.5rem); }
-  }
+  @media (max-width: 1023px) { .hero__curve { display: none; } }
   @media (min-width: 1024px) { .hero__lead { max-width: 34ch; } .hero__title { max-width: none; } }
 
   /* Typographic reveal: transform only, content stays in the DOM and readable. */

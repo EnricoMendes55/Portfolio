@@ -28,7 +28,7 @@ const kinds = [['core', cap.legend.core], ['projects', cap.legend.projects], ['c
                       {it.seenIn && (
                         <span class="cap__seen">
                           <span class="sr-only">{ui.seenIn}</span>
-                          {it.seenIn.map((s) => <button type="button" class="cap__chip" data-case-open={s} aria-haspopup="dialog" aria-label={`${ui.seenIn}: ${work.cases[caseNo(s) - 1]?.title}`}>{String(caseNo(s)).padStart(2, '0')}</button>)}
+                          {it.seenIn.map((s) => <button type="button" class="cap__chip" data-case-open={s} aria-haspopup="dialog" aria-label={`${String(caseNo(s)).padStart(2, '0')}: ${work.cases[caseNo(s) - 1]?.title}`} title={`${ui.seenIn}: ${work.cases[caseNo(s) - 1]?.title}`}>{String(caseNo(s)).padStart(2, '0')}</button>)}
                         </span>
                       )}
                     </li>

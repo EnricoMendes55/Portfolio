@@ -7,8 +7,8 @@ const { content, locale, id, align = 'right' } = Astro.props;
 const entries = Object.values(locales);
 ---
 <div class="lang" data-lang-menu data-align={align}>
-  <button type="button" class="lang__btn" aria-expanded="false" aria-controls={`${id}-list`} aria-label={`${content.ui.language}: ${locales[locale].label}`}>
-    <span class="mono lang__code">{locales[locale].code.toUpperCase()}</span>
+  <button type="button" class="lang__btn" aria-expanded="false" aria-controls={`${id}-list`}>
+    <span class="sr-only">{content.ui.language}: </span><span class="mono lang__code" aria-hidden="false">{locales[locale].code.toUpperCase()}</span>
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </button>
   <ul class="lang__list" id={`${id}-list`} hidden>

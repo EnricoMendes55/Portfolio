@@ -14,7 +14,7 @@ const labels = { prev: content.ui.stripPrev, next: content.ui.stripNext };
       <button type="button" class="strip__btn" data-strip-next aria-label={labels.next}>→</button>
     </div>
   </div>
-  <ul class="strip__track" tabindex="0" role="group" aria-label={more.title} data-strip-track>
+  <ul class="strip__track" tabindex="0" aria-label={more.title} data-strip-track>
     {more.items.map((it, i) => (
       <li class="strip__item">
         <Shot slug={`client-${i + 1}`} frameUrl={it.label} alt={`Placeholder for a screenshot of ${it.name}`} kind={i % 2 ? 'tech' : 'realestate'} placeholderLabel={more.placeholderNote} ratio="17 / 10" sizes="(min-width: 768px) 430px, 80vw" />

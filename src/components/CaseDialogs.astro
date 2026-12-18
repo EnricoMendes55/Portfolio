@@ -78,7 +78,8 @@ const cases = content.work.cases;
   .case__btn--txt[data-case-next] { display: none; }
   @media (hover: hover) { .case__btn:hover { color: var(--color-text); } }
   .case__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 24px 20px 40px; outline: none; }
-  .case__grid { max-width: 1040px; margin-inline: auto; display: grid; gap: 24px; }
+  .case__grid { max-width: 1040px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case__main { min-width: 0; }
   .case__index { display: none; }
   .case__main > section { margin-bottom: 36px; }
   .case__main > section:not(:first-child) { border-top: 1px solid var(--color-border-subtle); padding-top: 22px; }
@@ -108,7 +109,7 @@ const cases = content.work.cases;
     .case__foot { display: none; }
   }
   @media (min-width: 1024px) {
-    .case__grid { grid-template-columns: 180px 1fr; gap: 56px; }
+    .case__grid { grid-template-columns: 180px minmax(0, 1fr); gap: 56px; }
     .case__index { display: block; position: sticky; top: 0; align-self: start; }
     .case__index ul { margin-top: 14px; }
     .case__index a { display: flex; align-items: center; gap: 10px; min-height: 36px; font-weight: 500; font-size: 0.875rem; color: var(--color-text-muted); transition: color var(--dur-quick); }

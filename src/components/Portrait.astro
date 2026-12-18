@@ -14,7 +14,7 @@ const photo = match?.[1].default;
 {photo ? (
   <Image src={photo} alt={alt} class="portrait__img" widths={[480, 800, 1200]} sizes={variant === 'hero' ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 330px, 80vw'} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
 ) : (
-  <svg class="portrait__ph" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" data-placeholder>
+  <svg class="portrait__ph" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-placeholder>
     <defs>
       <radialGradient id={`glow-${variant}`} cx="62%" cy="42%" r="55%"><stop offset="0" stop-color="#d0aa73" stop-opacity=".16"/><stop offset="1" stop-color="#d0aa73" stop-opacity="0"/></radialGradient>
     </defs>
