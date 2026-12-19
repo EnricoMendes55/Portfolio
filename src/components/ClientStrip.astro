@@ -12,11 +12,13 @@ const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()
 {!hasShots ? (
   <div class="strip reveal">
     <h3 class="mono strip__title">{more.title} · {more.note}</h3>
+    <p class="mono mono--plain strip__credit">{more.credit}</p>
     <ul class="strip__list">
       {more.items.map((it, i) => (
         <li>
           <span class="mono mono--accent">{String(i + 1).padStart(2, '0')}</span>
           <a class="link link--static" href={it.url} target="_blank" rel="noopener noreferrer">{it.label} <span aria-hidden="true">↗</span><span class="sr-only"> {content.ui.newTab}</span></a>
+          <span class="mono mono--plain strip__role">{it.role}</span>
         </li>
       ))}
     </ul>
@@ -30,6 +32,7 @@ const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()
       <button type="button" class="strip__btn" data-strip-next aria-label={labels.next}>→</button>
     </div>
   </div>
+  <p class="mono mono--plain strip__credit">{more.credit}</p>
   <ul class="strip__track" tabindex="0" aria-label={more.title} data-strip-track>
     {more.items.map((it, i) => (
       <li class="strip__item">
@@ -38,6 +41,7 @@ const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()
           <span class="mono mono--accent">{String(i + 1).padStart(2, '0')}</span>
           <a class="link link--static" href={it.url} target="_blank" rel="noopener noreferrer">{it.label} <span aria-hidden="true">↗</span><span class="sr-only"> {content.ui.newTab}</span></a>
         </p>
+        <p class="mono mono--plain strip__role">{it.role}</p>
       </li>
     ))}
   </ul>
@@ -56,6 +60,8 @@ const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()
   .strip__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); column-gap: 24px; }
   .strip__list li { display: flex; align-items: center; gap: 14px; min-height: 56px; min-width: 0; border-top: 1px solid var(--color-border-subtle); }
   .strip__list a { overflow-wrap: anywhere; }
+  .strip__credit { margin-bottom: 16px; color: var(--color-text-secondary); }
+  .strip__role { margin-top: 2px; color: var(--color-text-muted); }
   .strip__cap { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 </style>
 <script>

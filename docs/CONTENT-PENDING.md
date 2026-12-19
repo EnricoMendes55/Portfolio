@@ -4,7 +4,7 @@
 Nothing. `npm run check:release` passes.
 
 ## Not blocking
-- Client captures (Apresenta.me work) need permission. Until then Baires shows a layout labelled "Conceptual layout, not a screenshot" and the other sites are listed as links. To add them: `src/assets/shots/baires-imoveis.*` and `client-1..4.*` (all four).
+- Client captures (Baires and four more sites) show public pages only, credited to the owner's work at Apresenta.me. No express written permission was obtained; this is the owner's decision (December 2026). To remove them, delete `src/assets/shots/baires-imoveis.jpg` and `client-*.jpg`.
 - PT-BR and ES are not published; the language menu appears once a second locale is enabled.
 - **Briefing-IA**: never linked or reused without authorization.
 

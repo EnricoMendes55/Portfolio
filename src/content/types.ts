@@ -101,7 +101,7 @@ export interface SiteContent {
     title: string; note: string;
     featuredLabel: string; engineeringLabel: string;
     cases: CaseContent[];
-    more: { title: string; note: string; scrollHint: string; items: { name: string; url: string; label: string }[]; placeholderNote: string };
+    more: { title: string; note: string; scrollHint: string; credit: string; items: { name: string; url: string; label: string; role: string }[]; placeholderNote: string };
   };
   experience: {
     title: string; note: string;
