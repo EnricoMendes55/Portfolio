@@ -38,9 +38,8 @@ export interface CaseContent {
 export interface CapabilityItem { name: string; seenIn?: string[] }
 export interface CapabilityGroup {
   title: string;
-  core?: CapabilityItem[];
-  projects?: CapabilityItem[];
-  complementary?: CapabilityItem[];
+  description: string;
+  items: CapabilityItem[];
 }
 
 export interface SiteContent {
@@ -111,7 +110,6 @@ export interface SiteContent {
   };
   capabilities: {
     title: string; note: string;
-    legend: { core: string; projects: string; complementary: string };
     groups: CapabilityGroup[];
     ai: {
       eyebrow: string; title: string; caption: string;

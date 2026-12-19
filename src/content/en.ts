@@ -255,16 +255,35 @@ const en: SiteContent = {
   capabilities: {
     title: 'Capabilities',
     note: 'Grouped by what I do, not by logos.',
-    legend: {
-      core: 'Core experience',
-      projects: 'Used in real projects',
-      complementary: 'Complementary',
-    },
     groups: [
       {
-        title: 'Frontend Engineering',
-        core: [{ name: 'JavaScript' }],
-        projects: [
+        title: 'UI Engineering',
+        description: 'Precision-driven interfaces, responsive layouts, scalable styling systems and purposeful interactions.',
+        items: [
+          { name: 'HTML' },
+          { name: 'CSS', seenIn: ['baires-imoveis', 'shared-frontend-architecture'] },
+          { name: 'LESS', seenIn: ['shared-frontend-architecture'] },
+          { name: 'Tailwind CSS', seenIn: ['55-tech-solutions', 'client-briefing-platform', 'performance-analytics-dashboard', '55-tech-crm'] },
+          { name: 'Grid' },
+          { name: 'Flexbox' },
+          { name: 'Motion' },
+        ],
+      },
+      {
+        title: 'Design-to-Code',
+        description: 'Translating visual concepts into functional, consistent and maintainable digital experiences.',
+        items: [
+          { name: 'Figma', seenIn: ['client-briefing-platform'] },
+          { name: 'Prototyping', seenIn: ['client-briefing-platform'] },
+          { name: 'Design Systems', seenIn: ['shared-frontend-architecture'] },
+          { name: 'Reusable Components', seenIn: ['shared-frontend-architecture'] },
+        ],
+      },
+      {
+        title: 'Frontend Development',
+        description: 'Modern web applications built around component-based architectures and practical engineering decisions.',
+        items: [
+          { name: 'JavaScript' },
           { name: 'TypeScript', seenIn: ['55-tech-solutions', 'client-briefing-platform', '55-tech-crm'] },
           { name: 'React', seenIn: ['client-briefing-platform', '55-tech-crm'] },
           { name: 'Next.js', seenIn: ['client-briefing-platform', '55-tech-crm'] },
@@ -274,56 +293,37 @@ const en: SiteContent = {
         ],
       },
       {
-        title: 'UI Engineering & Creative Development',
-        core: [
-          { name: 'HTML' },
-          { name: 'CSS', seenIn: ['baires-imoveis'] },
-          { name: 'LESS', seenIn: ['shared-frontend-architecture'] },
-          { name: 'Responsive design', seenIn: ['baires-imoveis'] },
-          { name: 'Component architecture', seenIn: ['shared-frontend-architecture'] },
-        ],
-        projects: [{ name: 'Tailwind CSS', seenIn: ['55-tech-solutions', 'client-briefing-platform', 'performance-analytics-dashboard', '55-tech-crm'] }],
-        complementary: [{ name: 'CSS animations' }, { name: 'Motion design' }],
-      },
-      {
-        title: 'Design & Product',
-        core: [{ name: 'Design-to-code', seenIn: ['baires-imoveis'] }],
-        complementary: [
-          { name: 'Figma' },
-          { name: 'UI/UX' },
-          { name: 'Design systems', seenIn: ['shared-frontend-architecture'] },
-          { name: 'Prototyping' },
-          { name: 'Interface composition' },
-        ],
-      },
-      {
-        title: 'Systems & Integrations',
-        projects: [
+        title: 'Product & Systems Engineering',
+        description: 'Connecting interfaces, system architecture, business logic, data and integrations into cohesive digital products.',
+        items: [
+          { name: 'System Architecture', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard', '55-tech-crm'] },
           { name: 'REST APIs', seenIn: ['performance-analytics-dashboard'] },
-          { name: 'CRM integrations', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard'] },
-          { name: 'SQL' },
-          { name: 'MySQL / MariaDB', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard'] },
-          { name: 'PostgreSQL', seenIn: ['55-tech-crm'] },
+          { name: 'Bitrix24', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard'] },
           { name: 'Supabase', seenIn: ['55-tech-crm'] },
+          { name: 'SQL', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard', '55-tech-crm'] },
+          { name: 'Authentication', seenIn: ['performance-analytics-dashboard', '55-tech-crm'] },
+          { name: 'Business Logic', seenIn: ['client-briefing-platform', 'performance-analytics-dashboard', '55-tech-crm'] },
         ],
       },
       {
-        title: 'Development Workflow',
-        core: [{ name: 'Git' }, { name: 'GitHub' }],
-        projects: [
-          { name: 'GitHub Actions', seenIn: ['55-tech-solutions', '55-tech-crm'] },
-          { name: 'Cloudflare', seenIn: ['55-tech-solutions', '55-tech-crm'] },
+        title: 'Quality & Delivery',
+        description: 'Building with attention to maintainability, accessibility, performance, search visibility and reliable delivery.',
+        items: [
+          { name: 'Accessibility', seenIn: ['55-tech-solutions'] },
+          { name: 'Technical SEO', seenIn: ['55-tech-solutions'] },
+          { name: 'Git' },
+          { name: 'GitHub' },
           { name: 'CI/CD', seenIn: ['55-tech-solutions', '55-tech-crm'] },
+          { name: 'Cloudflare', seenIn: ['55-tech-solutions', '55-tech-crm'] },
+          { name: 'Lighthouse' },
           { name: 'QA', seenIn: ['55-tech-crm'] },
-          { name: 'Technical documentation', seenIn: ['shared-frontend-architecture', '55-tech-crm'] },
         ],
-        complementary: [{ name: 'Accessibility' }, { name: 'Performance optimization' }],
       },
     ],
     ai: {
       eyebrow: 'AI-assisted development · how I work',
       title: 'AI speeds up the work. I own the decisions, the review and what ships.',
-      caption: 'The workflow I use on my own projects.',
+      caption: 'It applies to everything above: I conceive, architect, implement, guide, review and deliver, with AI assistance under my direction.',
       steps: [
         { name: 'Understand', detail: 'The problem first' },
         { name: 'Plan', detail: 'Analysis with ChatGPT' },
