@@ -258,7 +258,10 @@ test.describe('Curve Lab', () => {
     const before = await page.evaluate(() => scrollY);
     const b = (await page.locator('[data-h="1"] .knob').boundingBox())!;
     await page.mouse.move(b.x + 5, b.y + 5); await page.mouse.down(); await page.mouse.move(b.x + 5, b.y + 90, { steps: 5 }); await page.mouse.up();
-    expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(2);
+    // The pointer travels 85 px. A drag that scrolled the page would move it by a comparable amount;
+    // WebKit on Linux CI drifts 2 px on its own, so a small tolerance is allowed.
+    expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(10);
+    await expect(page.locator('[data-css]')).not.toHaveText('cubic-bezier(0.7, 0, 0.3, 1)');
   });
 
   test('replay animates the square with the chosen easing and honours reduced motion', async ({ page }) => {
