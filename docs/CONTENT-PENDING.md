@@ -13,4 +13,4 @@ Nothing. `npm run check:release` passes.
 - Résumé source of truth: `public/resume.pdf`. Keep dates and figures in `src/content/en.ts` consistent with it.
 
 ## Translations
-PT-BR and ES start only after EN is approved. Diagram labels in `Diagram.astro` are English literals and must move into the content files with them.
+PT-BR and ES are complete, including diagram labels, and wait for the owner's review.
