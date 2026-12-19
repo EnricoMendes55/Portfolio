@@ -13,4 +13,4 @@ Nothing. `npm run check:release` passes.
 - Résumé source of truth: `public/resume.pdf`. Keep dates and figures in `src/content/en.ts` consistent with it.
 
 ## Translations
-PT-BR and ES are complete, including diagram labels, and wait for the owner's review.
+PT-BR and ES are complete, including diagram labels, approved by the owner and published.
