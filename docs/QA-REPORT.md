@@ -78,3 +78,14 @@ Done: previous release tagged; release gate and tests added to `deploy.yml`; con
 Validation: `astro check` 0 errors, unit 9/9, Playwright 161 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI). One earlier full run had 5 failures on emulated mobile WebKit that did not recur in two reruns. `npm audit` 4 moderate (unchanged, build-time). No linter is configured.
 
 Not run before publication: production smoke tests, live Lighthouse, live accessibility and SEO checks, share previews.
+
+## Production validation (December 2026)
+Published by merging PR #1 (`79bf15c`); deploy run 50518201273 passed the release gate, type check, unit and e2e tests.
+
+- Live smoke tests: Chromium at 1920, 1440, 1280, 768, 430, 390, 360 and 320; WebKit at 1440 and 390. No console errors, failed requests, broken images or horizontal overflow. All requests stay on the site's own host.
+- Legacy `/#/` URL opens the new landing; the six case deep links open their dialogs.
+- axe: 0 violations at 1440 and 390.
+- Links answer 200, except LinkedIn (999, blocks automated clients).
+- Lighthouse, 3 runs, median: mobile 100 / 100 / 100 / 100, LCP 1.43 s, CLS 0; desktop 100 / 100 / 100 / 100, LCP 0.36 s, CLS 0.003. Lab values; INP not measured.
+- Not tested: screen reader, share-preview debuggers of each network. The owner validated a pre-release build on a real phone.
+

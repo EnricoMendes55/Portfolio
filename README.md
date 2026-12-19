@@ -2,8 +2,8 @@
 
 Personal portfolio of a Frontend & UI Engineer. One landing page per language, built with Astro, TypeScript and Tailwind CSS, published on GitHub Pages.
 
-- Live (production, from `main`): https://enricomendes55.github.io/Portfolio/
-- This branch (`redesign`) is the new version. It is **not published** and must not be merged without the release checklist (`docs/ARCHITECTURE.md`).
+- Live: https://enricomendes55.github.io/Portfolio/ (published from `main`).
+- English only for now; Portuguese and Spanish are not translated yet.
 
 ## Run locally
 
@@ -31,8 +31,8 @@ First run of the e2e suite: `npx playwright install chromium firefox webkit`. De
 | `src/scripts/` | The only client JavaScript (header, case dialogs, Curve Lab, reveal). |
 | `src/styles/global.css` | Design tokens (`@theme`), fonts, base styles, buttons. |
 | `src/config.ts` | Site switches: résumé path, share image, base path helpers. |
-| `src/assets/photo/` | Drop `hero.*` and `about.*` here to replace the placeholder portraits. |
-| `src/assets/shots/` | Drop `<case-slug>.*` / `client-1..4.*` to replace screenshot placeholders. |
+| `src/assets/photo/` | Drop `hero.*` and `about.*` here (the portraits). |
+| `src/assets/shots/` | Drop `<case-slug>.*` / `client-1..4.*` (screenshots). |
 | `scripts/og/` | Source and renderer of the social share image. |
 | `docs/` | Architecture, pending content, legacy URL notes. |
 
@@ -43,7 +43,7 @@ First run of the e2e suite: `npx playwright install chromium firefox webkit`. De
 - **Design tokens** live in `src/styles/global.css` (`@theme`): palette, fluid type, spacing, motion durations and easings.
 - **Curve Lab** (`src/scripts/curvelab.ts`) is a working `cubic-bezier` editor; its pure maths is in `src/scripts/easing.ts` and unit-tested.
 - **AI-assisted development.** Built with Claude Code and ChatGPT; every change was reviewed, tested and approved by the author, who owns the decisions.
-- **Intellectual property.** Client and employer work is shown only as descriptions and conceptual diagrams; no proprietary code, data or unauthorised screenshots.
+- **Intellectual property.** No proprietary code or confidential data is published. Screenshots show public pages only, with the author's individual contribution stated; the sites belong to their owners and no ownership is claimed.
 
 Docs: `docs/ARCHITECTURE.md`, `docs/TESTING.md`, `docs/QA-REPORT.md` (Phase 6 findings and matrix), `docs/PUBLISHING.md` (release and rollback), `docs/CONTENT-PENDING.md`.
 
