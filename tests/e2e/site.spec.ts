@@ -241,6 +241,8 @@ test.describe('Curve Lab', () => {
 
   test('dragging a handle does not scroll the page', async ({ page, isMobile }) => {
     test.skip(!!isMobile, 'desktop pointer');
+    // Measure only after the smooth scroll that brought the lab into view has finished.
+    await page.waitForFunction(async () => { const y = scrollY; await new Promise((r) => setTimeout(r, 250)); return y === scrollY; });
     const before = await page.evaluate(() => scrollY);
     const b = (await page.locator('[data-h="1"] .knob').boundingBox())!;
     await page.mouse.move(b.x + 5, b.y + 5); await page.mouse.down(); await page.mouse.move(b.x + 5, b.y + 90, { steps: 5 }); await page.mouse.up();
