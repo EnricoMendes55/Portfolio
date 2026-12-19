@@ -363,8 +363,12 @@ const en: SiteContent = {
       { name: 'English', level: 'Advanced' },
       { name: 'Spanish', level: 'Fluent' },
     ],
-    educationTitle: 'Education',
-    education: 'Technical Diploma in Computer Support and Maintenance, SENAI, 2016. Front-end Development (HTML, CSS, JavaScript and React), Udemy, in progress.',
+    educationTitle: 'Education and development',
+    education: [
+      'Technical Diploma in Computer Maintenance and Support · SENAI, 2016',
+      'Frontend Development: HTML, CSS, JavaScript & React, plus TypeScript · Udemy, in progress',
+      'Leadership and People Management Training · Bella Cruz, 2024–2025',
+    ],
     photoAlt: 'Portrait of Enrico Mendes Vienhage.',
   },
   contact: {

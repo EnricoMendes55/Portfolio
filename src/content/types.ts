@@ -131,7 +131,7 @@ export interface SiteContent {
     title: string; note: string;
     lead: string; body: string;
     languagesTitle: string; languages: { name: string; level: string }[];
-    educationTitle: string; /** null until verified from documents; the block is then omitted. */ education: string | null;
+    educationTitle: string; /** null until verified from documents; the block is then omitted. */ education: string[] | null;
     photoAlt: string;
   };
   contact: {
