@@ -4,6 +4,7 @@ Personal portfolio of a Frontend & UI Engineer. One landing page per language, b
 
 - Live: https://enricomendes55.github.io/Portfolio/ (published from `main`).
 - English only for now; Portuguese and Spanish are not translated yet.
+- Open items before the release is considered complete: translations, a new share image, two résumé corrections and a final review (see `docs/QA-REPORT.md`).
 
 ## Run locally
 

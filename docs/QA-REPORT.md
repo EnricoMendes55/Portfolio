@@ -89,3 +89,9 @@ Published by merging PR #1 (`79bf15c`); deploy run 50518201273 passed the releas
 - Lighthouse, 3 runs, median: mobile 100 / 100 / 100 / 100, LCP 1.43 s, CLS 0; desktop 100 / 100 / 100 / 100, LCP 0.36 s, CLS 0.003. Lab values; INP not measured.
 - Not tested: screen reader, share-preview debuggers of each network. The owner validated a pre-release build on a real phone.
 
+## Open items after publication
+- Brazilian Portuguese and Spanish versions (only English is published).
+- The share image predates the portrait and needs replacing.
+- Résumé: a stray space in "AI- assisted" and the supervisor job title differs from the site.
+- Owner's review of the published version on a real phone and manual check of the LinkedIn link.
+
