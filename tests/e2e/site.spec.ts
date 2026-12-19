@@ -189,6 +189,18 @@ test.describe('contact', () => {
   });
 });
 
+test.describe('résumé', () => {
+  test('every résumé link points to a PDF that is served under the base path', async ({ page, request }) => {
+    await page.goto('');
+    const hrefs = await page.locator('a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const h of hrefs) expect(h).toBe('/Portfolio/resume.pdf');
+    const res = await request.get('resume.pdf');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+  });
+});
+
 test.describe('Curve Lab', () => {
   test.beforeEach(async ({ page }) => { await page.goto(''); await page.locator('[data-lab]').scrollIntoViewIfNeeded(); });
   const css = (page: Page) => page.locator('[data-css]');

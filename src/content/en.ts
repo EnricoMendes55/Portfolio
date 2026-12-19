@@ -3,8 +3,7 @@ import type { SiteContent } from './types';
 /**
  * English (default) content. Drafted from the approved Phase 3 copy.
  * Rules: no invented dates, metrics, skills or features. Numbers are professional estimates
- * and always carry the estimate note. Items marked TODO(confirm) need the owner's confirmation
- * before publishing (tracked in docs/CONTENT-PENDING.md).
+ * and always carry the estimate note. Facts follow the résumé in public/resume.pdf.
  */
 const en: SiteContent = {
   lang: 'en',
@@ -167,8 +166,7 @@ const en: SiteContent = {
         facts: [],
         sections: [
           { id: 'problem', title: 'Problem', paragraphs: ['Collecting project briefings by hand was slow and left gaps. The company needed a guided, trackable flow connected to its CRM.'] },
-          // TODO(confirm): exact personal contribution to this internal product.
-          { id: 'contribution', title: 'Contribution', paragraphs: ['I contributed to the interface, the flow and the integration work of this internal product. Its code, data and screens are confidential and are not shown.'] },
+          { id: 'contribution', title: 'Contribution', paragraphs: ['I conceived and built this internal product, replacing a Google Forms-based workflow: the guided flow, the interface, the Bitrix24 integration and an admin view. Its code, data and screens are confidential and are not shown.'] },
           { id: 'architecture', title: 'How it works', paragraphs: ['A conceptual view of the flow. It uses no real data.'] },
           { id: 'features', title: 'Capabilities', bullets: ['An 11-step briefing flow with an individual link per client.', 'Conditional steps that change with earlier answers.', 'Autosave and file upload.', 'Layout selection.', 'PDF generation.', 'CRM integration with Bitrix24.', 'An admin panel.'] },
           { id: 'constraints', title: 'Constraints', paragraphs: ['Internal Apresenta.me system. No source code, client data, credentials or internal screenshots are published.'] },
@@ -189,8 +187,7 @@ const en: SiteContent = {
         facts: [],
         sections: [
           { id: 'problem', title: 'Problem', paragraphs: ['Operational and productivity indicators were scattered. Teams needed a single place to read them, with access matched to each role.'] },
-          // TODO(confirm): exact personal contribution to this internal product.
-          { id: 'contribution', title: 'Contribution', paragraphs: ['I contributed to the interface, data visualization and integration work of this internal product. Its code and data are confidential and are not shown.'] },
+          { id: 'contribution', title: 'Contribution', paragraphs: ['I designed and developed this internal dashboard: the interface, the data visualizations, access control and the Bitrix24 integration. It was used by the front-end team and adapted by other departments. Its code and data are confidential and are not shown.'] },
           { id: 'architecture', title: 'Illustration', paragraphs: ['A conceptual dashboard with fictional data, only to show the kind of interface.'] },
           { id: 'features', title: 'Capabilities', bullets: ['Dashboards and data visualization of operational indicators and productivity metrics.', 'Authentication and permissions by role.', 'Reports.', 'API integration with Bitrix24.'] },
           { id: 'constraints', title: 'Constraints', paragraphs: ['Internal Apresenta.me system. No real data, internal screenshots or code are published.'] },
@@ -247,11 +244,10 @@ const en: SiteContent = {
       { title: 'Front-end Lead', period: 'Dec 2023 to Dec 2025', text: 'Worked on the shared frontend architecture and internal systems, and led delivery of client websites.' },
       { title: 'Front-end Developer', period: 'May 2022 to Dec 2023', text: 'Built client websites from design to production. An estimated 400+ sites in total.' },
     ],
-    // TODO(confirm): start date of 55 Tech Solutions. Shown as "Present" only until confirmed.
     own: {
       title: 'Founder & Software Developer',
       org: '55 Tech Solutions',
-      period: 'Present',
+      period: 'Oct 2026 to Present',
       text: 'Designing and building custom systems and websites, including the company site and an internal CRM.',
     },
   },
@@ -367,8 +363,7 @@ const en: SiteContent = {
       { name: 'Spanish', level: 'Fluent' },
     ],
     educationTitle: 'Education',
-    // TODO(confirm): verify degree and course names from documents. Block is hidden while null.
-    education: null,
+    education: 'Technical Diploma in Computer Support and Maintenance, SENAI, 2016. Front-end Development (HTML, CSS, JavaScript and React), Udemy, in progress.',
     photoAlt: 'Portrait of Enrico Mendes Vienhage.',
   },
   contact: {

@@ -12,7 +12,7 @@ export const SITE = {
    * null = not available yet: the UI shows a "soon" state instead of a link.
    * Never point this at a placeholder or an outdated file.
    */
-  resumePath: null as string | null,
+  resumePath: 'resume.pdf' as string | null,
   /** Social share image (1200x630) relative to the site base. null = use no og:image. */
   ogImagePath: 'og-image.png' as string | null,
 } as const;
