@@ -1,0 +1,54 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { SiteContent } from '@/content/types';
+interface Props { content: SiteContent }
+const { experience: x } = Astro.props.content;
+---
+<section class="section section--alt" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <SectionHead n="03" id="exp-title" title={x.title} note={x.note} />
+    <div class="exp">
+      <div class="exp__co">
+        <p class="exp__name">{x.company}</p>
+        <p class="mono">{x.period}</p>
+      </div>
+      <ol class="exp__list reveal reveal--rail">
+        {x.roles.map((r, i) => (
+          <li class="exp__item reveal">
+            <i class:list={['exp__node', { 'is-now': i === 0 }]} aria-hidden="true"></i>
+            <h3 class="exp__role">{r.title}</h3>
+            <p class="mono">{r.period}</p>
+            <p class="body-serif">{r.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="exp__co exp__co--own">
+        <p class="exp__name">{x.own.org}</p>
+        <p class="mono">{x.own.period}</p>
+      </div>
+      <div class="exp__list exp__own reveal reveal--rail">
+        <div class="exp__item reveal">
+          <i class="exp__node is-now" aria-hidden="true"></i>
+          <h3 class="exp__role">{x.own.title}</h3>
+          <p class="body-serif">{x.own.text}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .exp { display: grid; gap: 14px 48px; }
+  .exp__name { font-weight: 500; font-size: 1.125rem; margin-bottom: 4px; }
+  .exp__list { position: relative; padding-left: 30px; }
+  .exp__list::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--color-border); transform-origin: top; }
+  .exp__item { position: relative; margin-bottom: 36px; display: grid; gap: 6px; }
+  .exp__item:last-child { margin-bottom: 0; }
+  .exp__node { position: absolute; left: -35px; top: 9px; width: 9px; height: 9px; background: var(--color-surface); border: 1px solid var(--color-accent); border-radius: 1px; }
+  .exp__node.is-now { background: var(--color-accent); }
+  .exp__role { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .exp__co--own { margin-top: 28px; }
+  @media (min-width: 900px) {
+    .exp { grid-template-columns: 280px 1fr; }
+    .exp__co--own { margin-top: 56px; } .exp__own { margin-top: 56px; }
+  }
+</style>

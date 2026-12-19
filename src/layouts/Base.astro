@@ -1,0 +1,116 @@
+---
+import '@/styles/global.css';
+import type { SiteContent } from '@/content/types';
+import { enabledLocales, locales, type LocaleCode } from '@/i18n/locales';
+import { SITE, absoluteUrl, withBase } from '@/config';
+import latinDisplay from '@/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
+
+interface Props { content: SiteContent; locale: LocaleCode }
+const { content, locale } = Astro.props;
+const current = locales[locale];
+const canonical = absoluteUrl(current.path);
+const ogImage = SITE.ogImagePath ? absoluteUrl(SITE.ogImagePath) : null;
+
+const personId = `${absoluteUrl()}#person`;
+// Only public, verifiable facts. No ratings, awards, clients or employers beyond what the page itself states.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: SITE.name,
+      jobTitle: 'Frontend & UI Engineer',
+      url: absoluteUrl(),
+      description: content.meta.description,
+      sameAs: content.contact.links.map((l) => l.href),
+      knowsAbout: ['Frontend engineering', 'UI engineering', 'Design systems', 'Design-to-code', 'Accessibility', 'Web performance'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${absoluteUrl()}#website`,
+      url: absoluteUrl(),
+      name: content.meta.title,
+      inLanguage: content.lang,
+      author: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profile`,
+      url: canonical,
+      name: content.meta.title,
+      inLanguage: content.lang,
+      mainEntity: { '@id': personId },
+      isPartOf: { '@id': `${absoluteUrl()}#website` },
+    },
+  ],
+};
+
+---
+<!doctype html>
+<html lang={content.lang} class="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101010" />
+    <title>{content.meta.title}</title>
+    <meta name="description" content={content.meta.description} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonical} />
+    {enabledLocales.map((l) => <link rel="alternate" hreflang={l.tag} href={absoluteUrl(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(locales.en.path)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={content.meta.title} />
+    <meta property="og:description" content={content.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={content.ogLocale} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={content.meta.ogAlt} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={content.meta.title} />
+    <meta name="twitter:description" content={content.meta.description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('favicon.ico')} sizes="48x48" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('site.webmanifest')} />
+    <link rel="preload" href={latinDisplay} as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Runs before first paint: enables JS-only styles, plays the logo intro once per session,
+         and keeps links from the previous Vue site (hash router) working. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          if (!sessionStorage.getItem('emv-logo')) { sessionStorage.setItem('emv-logo', '1'); d.classList.add('logo-play'); }
+        } catch (e) {}
+        var map = { home: 'top', about: 'about', work: 'work', projects: 'work', services: 'work', skills: 'capabilities', process: 'capabilities', numbers: 'top', contact: 'contact' };
+        // Old Vue links used #/route and #name. Rewrite them to the new section ids (on load and on later hash changes).
+        function fix(scroll) {
+          var h = location.hash;
+          var key = h.replace(/^#\/?/, '').replace(/^#/, '').replace(/\/$/, '');
+          if (h.indexOf('#/') === 0 || (key && map[key] && key !== map[key])) {
+            var id = map[key] || (key && !map.hasOwnProperty(key) ? key : '');
+            history.replaceState(null, '', location.pathname + location.search + (id && id !== 'top' ? '#' + id : ''));
+            if (scroll) { var el = document.getElementById(id || 'top'); if (el) el.scrollIntoView(); }
+          }
+        }
+        fix(false);
+        window.addEventListener('hashchange', function () { fix(true); });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{content.ui.skip}</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,31 @@
+---
+/** EMV lockup (G1-A Balanced symbol + Modern bold signature). Geometry from emv-brand-lab. */
+interface Props { height?: number; label?: string; animated?: boolean }
+const { height = 28, label = 'EMV, Enrico Mendes Vienhage', animated = false } = Astro.props;
+const WM = 'M73 46V18H79.13V46ZM77.377 46V40.853H92.777V46ZM77.377 34.206V29.554H90.818V34.206ZM77.377 23.147V18H92.777V23.147Z M98.097 46V18H107.352L113.681 38.873H113.765L119.988 18H128.776V46H123.07V24.173H122.986L116.176 46H110.626L103.888 24.166H103.803V46Z M140.354 46 131.296 18H137.964L144.285 40.888H144.413L150.628 18H157.288L148.238 46Z';
+---
+<svg class:list={['logo', { 'logo--anim': animated }]} viewBox="0 0 157.3 64" style={`height:${height}px;width:auto`} role="img" aria-label={label} focusable="false">
+  <path class="logo__curve" pathLength="1" d="M12 52C40 52 24 12 52 12" fill="none" stroke="currentColor" stroke-width="4"/>
+  <rect class="logo__a" x="8.5" y="48.5" width="7" height="7" rx="1.5" fill="currentColor"/>
+  <rect class="logo__a" x="48.5" y="8.5" width="7" height="7" rx="1.5" fill="currentColor"/>
+  <path class="logo__t" d="M12 52H40M52 12H24" stroke="var(--color-accent)" stroke-width="1.4"/>
+  <circle class="logo__h" cx="40" cy="52" r="3.2" fill="var(--color-accent)"/>
+  <circle class="logo__h" cx="24" cy="12" r="3.2" fill="var(--color-accent)"/>
+  <path class="logo__w" d={WM} fill="currentColor"/>
+</svg>
+<style is:global>
+  .logo { display: block; color: var(--color-text); overflow: visible; }
+  /* One-time logo draw (first visit of the session). Everything is visible without it. */
+  .js.logo-play .logo--anim .logo__curve { stroke-dasharray: 1; stroke-dashoffset: 1; animation: logo-draw 700ms var(--ease-out) 80ms forwards; }
+  .js.logo-play .logo--anim .logo__a, .js.logo-play .logo--anim .logo__t, .js.logo-play .logo--anim .logo__h, .js.logo-play .logo--anim .logo__w { opacity: 0; animation: logo-in 420ms var(--ease-out) forwards; }
+  .js.logo-play .logo--anim .logo__a { animation-delay: 160ms; }
+  .js.logo-play .logo--anim .logo__t { animation-delay: 560ms; }
+  .js.logo-play .logo--anim .logo__h { animation-delay: 700ms; }
+  .js.logo-play .logo--anim .logo__w { animation-delay: 820ms; }
+  @keyframes logo-draw { to { stroke-dashoffset: 0; } }
+  @keyframes logo-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js.logo-play .logo--anim .logo__curve { animation: none; stroke-dashoffset: 0; }
+    .js.logo-play .logo--anim .logo__a, .js.logo-play .logo--anim .logo__t, .js.logo-play .logo--anim .logo__h, .js.logo-play .logo--anim .logo__w { animation: none; opacity: 1; }
+  }
+</style>

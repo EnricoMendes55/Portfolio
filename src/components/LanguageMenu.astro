@@ -1,0 +1,40 @@
+---
+import { locales, enabledLocales, type LocaleCode } from '@/i18n/locales';
+import { withBase } from '@/config';
+import type { SiteContent } from '@/content/types';
+interface Props { content: SiteContent; locale: LocaleCode; id: string; align?: 'left' | 'right' }
+const { content, locale, id, align = 'right' } = Astro.props;
+// Disabled locales are never listed, and a menu with a single language is not shown at all.
+const entries = enabledLocales;
+---
+{entries.length > 1 && (
+<div class="lang" data-lang-menu data-align={align}>
+  <button type="button" class="lang__btn" aria-expanded="false" aria-controls={`${id}-list`}>
+    <span class="sr-only">{content.ui.language}: </span><span class="mono lang__code" aria-hidden="false">{locales[locale].code.toUpperCase()}</span>
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <ul class="lang__list" id={`${id}-list`} hidden>
+    {entries.map((l) => (
+      <li>
+        <a href={withBase(l.path)} lang={l.tag} hreflang={l.tag} aria-current={l.code === locale ? 'true' : undefined}>
+            <span>{l.label}</span>
+            {l.code === locale && <span aria-hidden="true" class="lang__check">✓</span>}
+          </a>
+      </li>
+    ))}
+  </ul>
+</div>
+)}
+<style is:global>
+  .lang { position: relative; }
+  .lang__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--color-text); border-radius: 2px; }
+  .lang__code { color: var(--color-text); }
+  .lang__btn svg { transition: transform var(--dur-quick) var(--ease-out); }
+  .lang__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .lang__list { position: absolute; top: calc(100% + 6px); right: 0; min-width: 200px; background: var(--color-surface-raised); border: 1px solid var(--color-border); padding: 6px; z-index: 5; }
+  .lang[data-align="left"] .lang__list { right: auto; left: 0; }
+  .lang__list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 12px; font-weight: 500; font-size: 0.9375rem; }
+  .lang__list a[aria-current="true"] { background: var(--color-surface-overlay); }
+  .lang__check { color: var(--color-accent); }
+  @media (hover: hover) { .lang__list a:hover { background: var(--color-surface-overlay); } }
+</style>

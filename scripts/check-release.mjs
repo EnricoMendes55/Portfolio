@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+/**
+ * Release gate. The deploy workflow runs it, so nothing is published while it fails.
+ * It fails while any item that must not ship is still unresolved. It is NOT part of `npm run build`,
+ * so development builds stay green.
+ */
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+
+const problems = [];
+const notes = [];
+const cfg = readFileSync('src/config.ts', 'utf8');
+const en = readFileSync('src/content/en.ts', 'utf8');
+
+if (/resumePath:\s*null/.test(cfg)) problems.push('Résumé: SITE.resumePath is null. Add the updated English PDF to public/ and set the path.');
+else {
+  const m = cfg.match(/resumePath:\s*'([^']+)'/);
+  if (m && !existsSync(`public/${m[1]}`)) problems.push(`Résumé: public/${m[1]} does not exist.`);
+}
+if (/ogImagePath:\s*null/.test(cfg)) problems.push('Share image: SITE.ogImagePath is null.');
+if (!readdirSync('src/assets/photo').some((f) => /^hero\./.test(f))) problems.push('Photo: src/assets/photo/hero.* is missing (placeholder portrait in use).');
+if (!readdirSync('src/assets/photo').some((f) => /^about\./.test(f))) problems.push('Photo: src/assets/photo/about.* is missing (placeholder portrait in use).');
+if (/TODO\(confirm\)/.test(en)) problems.push('Content: unresolved TODO(confirm) markers in src/content/en.ts (see docs/CONTENT-PENDING.md).');
+if (/education:\s*null/.test(en)) notes.push('Content: education is null, so the block is hidden. Accepted omission until the documents are confirmed.');
+
+if (notes.length) console.log('\nNotes (not blocking):\n' + notes.map((p) => ` - ${p}`).join('\n'));
+
+if (problems.length) {
+  console.error('\nRelease check FAILED:\n' + problems.map((p) => ` - ${p}`).join('\n') + '\n');
+  process.exit(1);
+}
+console.log('Release check passed.');

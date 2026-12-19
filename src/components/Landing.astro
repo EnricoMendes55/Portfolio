@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Work from './Work.astro';
+import Experience from './Experience.astro';
+import Capabilities from './Capabilities.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import CaseDialogs from './CaseDialogs.astro';
+import { getContent, type LocaleCode } from '@/i18n/locales';
+interface Props { locale: LocaleCode }
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+<Base content={content} locale={locale}>
+  <Header content={content} locale={locale} />
+  <main id="main">
+    <Hero content={content} />
+    <Work content={content} />
+    <Experience content={content} />
+    <Capabilities content={content} />
+    <About content={content} />
+    <Contact content={content} />
+  </main>
+  <Footer content={content} locale={locale} />
+  <CaseDialogs content={content} />
+  <script>
+    import { initReveal } from '@/scripts/reveal';
+    initReveal();
+  </script>
+</Base>

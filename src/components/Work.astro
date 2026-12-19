@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectFeature from './ProjectFeature.astro';
+import ProjectRow from './ProjectRow.astro';
+import ClientStrip from './ClientStrip.astro';
+import type { SiteContent } from '@/content/types';
+interface Props { content: SiteContent }
+const { content } = Astro.props;
+const { work, ui } = content;
+const featured = work.cases.filter((c) => c.kind === 'featured');
+const engineering = work.cases.filter((c) => c.kind === 'engineering');
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <SectionHead n="02" id="work-title" title={work.title} note={work.note} />
+    {featured.map((c, i) => <ProjectFeature c={c} n={i + 1} ui={ui} reverse={i % 2 === 1} />)}
+
+    <h3 class="mono work__sub">{work.engineeringLabel}</h3>
+    <ul class="reveal">
+      {engineering.map((c, i) => <ProjectRow c={c} n={featured.length + i + 1} ui={ui} />)}
+      <li class="work__end" aria-hidden="true"></li>
+    </ul>
+
+    <ClientStrip content={content} />
+  </div>
+</section>
+<style is:global>
+  .work__sub { margin-bottom: 6px; }
+  .work__end { border-top: 1px solid var(--color-border-subtle); }
+</style>
