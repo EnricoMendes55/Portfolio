@@ -89,14 +89,17 @@ Published by merging PR #1 (`79bf15c`); deploy run 50518201273 passed the releas
 - Lighthouse, 3 runs, median: mobile 100 / 100 / 100 / 100, LCP 1.43 s, CLS 0; desktop 100 / 100 / 100 / 100, LCP 0.36 s, CLS 0.003. Lab values; INP not measured.
 - Not tested: screen reader, share-preview debuggers of each network. The owner validated a pre-release build on a real phone.
 
-## Release candidate: languages, share image, résumé (December 2026)
-Not published until the owner approves it.
+## Final release: languages, share image, résumé (19 December 2026)
+Approved by the owner and published (merge `04620c1`, identical in content to the approved candidate `5d7092a`; deploy run 50524667934 succeeded). Phase 7 is complete.
 
-- Added Brazilian Portuguese and Spanish. New share image with the portrait (1200x630, one English image for the three languages). Résumé: "AI-assisted" spacing and the "Front-end Development Supervisor" title fixed; the role line is set slightly condensed to stay inside the margin.
-- `astro check` 0 errors; unit 9/9; Playwright 293 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI). Per language: metadata and hreflang, six case deep links, diagram labels, overflow and header spacing from 320 to 1440, axe on the page and a case.
-- Lighthouse on the local production build, 3 runs per language and form factor: performance 99 to 100, accessibility, best practices and SEO 100; CLS 0; LCP 0.9 to 1.8 s mobile, about 0.26 s desktop. Local lab values, not comparable with production.
+- Added Brazilian Portuguese and Spanish. New share image with the portrait (1200x630, one English image for the three languages). Résumé: "AI-assisted" spacing and the "Front-end Development Supervisor" title fixed.
+- Before publication: `astro check` 0 errors; unit 9/9; Playwright 293 passed / 15 skipped, plus Firefox in CI. The owner approved an 18-item manual checklist, including a real phone and the LinkedIn link.
+- The 15 skips are intentional device or browser exclusions (desktop-only or mobile-only controls, keyboard Tab, Chromium-only clipboard permission, mouse drag); each of those tests runs on another project. Touch dragging in Curve Lab has no automated test and was checked by the owner.
+- Public site: no console errors or failed requests; six case deep links per language; language selector; `#/` and `#/about`; copy email over HTTPS; résumé and share image identical to the repository; canonical, hreflang and sitemap; axe 0 violations on the page and an open case; no horizontal overflow from 320 to 1920 (Chromium and WebKit).
+- Public Lighthouse, medians of 3 per language: 100 in all four categories, mobile and desktop; LCP about 1.4 s mobile and 0.33 to 0.37 s desktop; CLS up to 0.003. One English mobile run scored 94 in performance.
+- Rollback: `git revert -m 1 04620c1` and push returns to the English-only release (not rehearsed for this commit).
 
-## Still open
-- Owner's review of the candidate, including a real phone and the translations.
-- Manual check of the LinkedIn link.
-- Share previews on each network after publication.
+## Known limitations
+- No screen reader test and no INP measurement.
+- Share previews on each network not tested; networks may cache the previous image.
+- The résumé is in English only.
