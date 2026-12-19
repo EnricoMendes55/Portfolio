@@ -3,8 +3,8 @@
 Personal portfolio of a Frontend & UI Engineer. One landing page per language, built with Astro, TypeScript and Tailwind CSS, published on GitHub Pages.
 
 - Live: https://enricomendes55.github.io/Portfolio/ (published from `main`).
-- English only for now; Portuguese and Spanish are not translated yet.
-- Open items before the release is considered complete: translations, a new share image, two résumé corrections and a final review (see `docs/QA-REPORT.md`).
+- Languages: English (`/`, default), Brazilian Portuguese (`/pt-br/`) and Spanish (`/es/`). No redirect based on the browser language.
+- The résumé PDF is in English.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ First run of the e2e suite: `npx playwright install chromium firefox webkit`. De
 
 | Path | What |
 |---|---|
-| `src/content/en.ts` | All English copy, typed by `src/content/types.ts`. Every locale must satisfy the same type. |
+| `src/content/{en,pt-br,es}.ts` | All copy per language, typed by `src/content/types.ts`, so a missing key fails the type check. |
 | `src/i18n/locales.ts` | Locale registry. A locale is routed, listed in hreflang and clickable only when `enabled`. |
 | `src/components/` | Sections and UI pieces (Header, Hero, Work, CaseDialogs, CurveLab...). |
 | `src/scripts/` | The only client JavaScript (header, case dialogs, Curve Lab, reveal). |

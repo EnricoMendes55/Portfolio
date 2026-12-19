@@ -5,7 +5,6 @@ Nothing. `npm run check:release` passes.
 
 ## Not blocking
 - Client captures (Baires and four more sites) show public pages only, credited to the owner's work at Apresenta.me. No express written permission was obtained; this is the owner's decision (December 2026). To remove them, delete `src/assets/shots/baires-imoveis.jpg` and `client-*.jpg`.
-- PT-BR and ES are not published; the language menu appears once a second locale is enabled.
 - **Briefing-IA**: never linked or reused without authorization.
 
 ## To review (optional)
