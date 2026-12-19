@@ -1,7 +1,6 @@
 # Content and material still pending
 
 ## Blocking before publication
-- **Photograph**: original, high resolution, warm light. Place as `src/assets/photo/hero.*` and `about.*`. The portrait is currently a neutral placeholder.
 - **Résumé**: updated English PDF as `public/resume.pdf`, then `SITE.resumePath = 'resume.pdf'`. The old site serves that URL, so publishing without it breaks an existing link. No résumé button is shown while the path is `null`.
 - **`TODO(confirm)` items** below.
 
