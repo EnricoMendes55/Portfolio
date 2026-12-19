@@ -4,7 +4,7 @@ import { SITE, withBase } from '@/config';
 import type { SiteContent } from '@/content/types';
 interface Props { content: SiteContent }
 const { content } = Astro.props;
-const { hero, ui } = content;
+const { hero } = content;
 const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
 const photos = import.meta.glob('/src/assets/photo/hero.*', { eager: true });
 const hasPhoto = Object.keys(photos).length > 0;
@@ -37,11 +37,7 @@ const hasPhoto = Object.keys(photos).length > 0;
 
     <div class="hero__cta">
       <a class="btn btn--primary" href="#work">{hero.ctaWork} <span class="btn__arrow" aria-hidden="true">↓</span></a>
-      {resume ? (
-        <a class="btn btn--secondary" href={resume} download>{hero.ctaResume}</a>
-      ) : (
-        <span class="btn btn--secondary" aria-disabled="true" title={ui.resumeSoonNote}>{hero.ctaResume} <span class="btn__soon">{ui.languageSoon}</span></span>
-      )}
+      {resume && <a class="btn btn--secondary" href={resume} download>{hero.ctaResume}</a>}
       <a class="link" href="#contact">{hero.ctaContact} <span class="btn__arrow--r btn__arrow" aria-hidden="true">→</span></a>
     </div>
 

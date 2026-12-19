@@ -51,7 +51,7 @@ TBT is not INP. INP was not measured (no field data, no instrumented interaction
 | Area | Scenario | Engine / viewport | Method | Result |
 |---|---|---|---|---|
 | Load | no console/page errors, no 4xx | Chromium, WebKit, Pixel 7, iPhone 14 | automated | PASS |
-| Load | Firefox | Firefox | automated | BLOCKED (env) |
+| Load | Firefox (all flows above) | Firefox, CI Linux | automated | PASS (CI on `dcf6363`: 195 passed, 20 skipped) |
 | Base path | assets, robots, sitemap, manifest, OG | all but Firefox | automated | PASS |
 | Legacy URLs | `#/`, `#/about`, hashchange | all but Firefox | automated | PASS |
 | Nav | anchors, header offset, active item | desktop engines | automated | PASS |
@@ -69,3 +69,12 @@ TBT is not INP. INP was not measured (no field data, no instrumented interaction
 | Browsers | Safari iOS, Chrome Android devices | n/a | physical | NOT TESTED (emulation only) |
 | Perf | Lighthouse desktop/mobile, 3 runs each | Chrome | tool | PASS vs targets (lab) |
 | Perf | INP | n/a | field/trace | NOT TESTED |
+
+## Phase 7 readiness (pre-deploy)
+**NO-GO for publication**: the definitive photograph, the updated English résumé and owner confirmations are missing. Nothing was merged or deployed.
+
+Done: previous release tagged; release gate and tests added to `deploy.yml`; controls without function removed (résumé "Soon", single-language selector); client work without authorized captures listed as links; 55 Tech home page captured (cookies declined).
+
+Validation: `astro check` 0 errors, unit 9/9, Playwright 157 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI), `npm audit` 4 moderate (unchanged, build-time). No linter is configured.
+
+Not run (needs a live deployment): production smoke tests, live Lighthouse, live accessibility and SEO checks, share previews.

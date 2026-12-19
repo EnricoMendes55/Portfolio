@@ -1,19 +1,25 @@
-# Publishing and rollback (for Phase 7)
+# Publishing and rollback
 
-Nothing here has been executed. `main` still serves the old site.
+`main` still serves the previous site. Live reference: commit `04dfd2e`, tag `legacy-vue-live-2026-10-25`, last successful deploy run 40236343881.
 
 ## Preconditions
-1. `npm run check:release` passes (photo, English résumé at `public/resume.pdf` and `SITE.resumePath`, screenshots or intentional placeholders removed, `TODO(confirm)` resolved).
-2. CI (`ci.yml`) is green on the PR; `npx playwright test` green locally.
-3. Owner approval in writing.
+1. `npm run check:release` passes. `deploy.yml` runs it first, so a merge with missing materials fails before anything is published.
+2. CI (`ci.yml`) is green on the PR.
+3. Owner approval.
 
 ## Steps
-1. Mark PR #1 ready for review; squash or merge into `main` (this triggers `deploy.yml`: `npm ci` → `astro check` → `astro build` → Pages artifact → deploy).
-2. Verify `https://enricomendes55.github.io/Portfolio/` and `/Portfolio/#/`, `og-image.png` (200, image/png), `sitemap.xml`, `robots.txt`.
-3. Refresh share previews (LinkedIn Post Inspector, X, Slack, WhatsApp). They cannot be validated before publication.
-4. Run Lighthouse and `scripts/qa/screenshots.mjs` against the live URL.
+1. Mark PR #1 ready and merge with a merge commit (one commit to revert). `deploy.yml` runs: install, release gate, type check, unit tests, end-to-end tests, build, Pages deploy.
+2. Check that the run finished and note the deployed SHA.
+3. In a clean browser session verify `/Portfolio/`, `/Portfolio/#/`, the résumé, `og-image.png`, `sitemap.xml` and `robots.txt`.
+4. Refresh share previews (LinkedIn Post Inspector, X, Slack, WhatsApp).
+5. Run Lighthouse (3 runs, desktop and mobile) and `scripts/qa/screenshots.mjs` against the live URL.
 
 ## Rollback
-- Fastest: `git revert -m 1 <merge-commit>` on `main` and push; the workflow redeploys the previous site (reference commit of the old site: `04dfd2e`).
-- Or re-run the `Deploy to GitHub Pages` workflow from the old commit (`workflow_dispatch` on a branch/tag at `04dfd2e`).
-- Do not force-push `main`.
+```
+git switch main
+git pull
+git revert -m 1 <merge-commit>
+git push
+```
+The push redeploys the previous site with its own original workflow.
+Never force-push `main`. Do not rely on re-running old Actions runs (they expire) or on dispatching from a tag (the `github-pages` environment restricts branches).

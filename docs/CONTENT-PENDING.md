@@ -1,10 +1,14 @@
 # Content and material still pending
 
 ## Blocking before publication
-- **Photograph**: original, high resolution, warm light. Place as `src/assets/photo/hero.*` and `about.*`. The portrait is currently a neutral placeholder (not a real person).
-- **Résumé**: updated English PDF. Set `SITE.resumePath` in `src/config.ts` (and restore `public/resume.pdf` for old links). Until then the UI shows a disabled "soon" state.
-- **Screenshots**: permission to reproduce Apresenta.me client work. Needed: Baires Imóveis, then the four client sites. Place as `src/assets/shots/<slug>.*` and `client-1..4.*`.
-- **Briefing-IA**: origin and authorization unresolved. Never linked or reused.
+- **Photograph**: original, high resolution, warm light. Place as `src/assets/photo/hero.*` and `about.*`. The portrait is currently a neutral placeholder.
+- **Résumé**: updated English PDF as `public/resume.pdf`, then `SITE.resumePath = 'resume.pdf'`. The old site serves that URL, so publishing without it breaks an existing link. No résumé button is shown while the path is `null`.
+- **`TODO(confirm)` items** below.
+
+## Not blocking
+- Client captures (Apresenta.me work) need permission. Until then Baires shows a layout labelled "Conceptual layout, not a screenshot" and the other sites are listed as links. To add them: `src/assets/shots/baires-imoveis.*` and `client-1..4.*` (all four).
+- PT-BR and ES are not published; the language menu appears once a second locale is enabled.
+- **Briefing-IA**: never linked or reused without authorization.
 
 ## To confirm (marked `TODO(confirm)` in `src/content/en.ts`)
 - 55 Tech start date (shown as "Present" only).

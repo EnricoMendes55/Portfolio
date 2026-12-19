@@ -101,8 +101,8 @@ const en: SiteContent = {
         links: [{ label: 'View live site', href: 'https://bairesimoveis.com.br/', external: true }],
         visual: 'shot-realestate',
         frameUrl: 'bairesimoveis.com.br',
-        visualNote: 'Screenshot placeholder. The final image is pending permission to reproduce it.',
-        visualAlt: 'Placeholder for a screenshot of the Baires Imóveis website.',
+        visualNote: 'Conceptual layout, not a screenshot',
+        visualAlt: 'Conceptual layout standing for the Baires Imóveis website. It is not a screenshot.',
       },
       {
         slug: '55-tech-solutions',
@@ -127,8 +127,8 @@ const en: SiteContent = {
         links: [{ label: 'View live site', href: 'https://55techsolutions.com/', external: true }],
         visual: 'shot-tech',
         frameUrl: '55techsolutions.com',
-        visualNote: 'Screenshot placeholder. The final image comes from my own site.',
-        visualAlt: 'Placeholder for a screenshot of the 55 Tech Solutions website.',
+        visualNote: 'Home page, captured December 2026.',
+        visualAlt: 'Home page of the 55 Tech Solutions website, in Portuguese.',
       },
       {
         slug: 'shared-frontend-architecture',

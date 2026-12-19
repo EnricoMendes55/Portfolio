@@ -104,18 +104,11 @@ test.describe('navigation', () => {
     await expect(page.locator('#capabilities')).toBeInViewport();
   });
 
-  test('language menu: opens, Escape closes and returns focus, pt-br/es are not links', async ({ page }) => {
-    test.skip(!isDesktopNav(page), 'desktop header menu');
-    await page.goto('');
-    const root = page.locator('.hdr [data-lang-menu]');
-    const btn = root.locator('.lang__btn');
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-expanded', 'true');
-    await expect(root.locator('a[hreflang]')).toHaveCount(1);
-    await expect(root.locator('.lang__soon')).toHaveCount(2);
-    await page.keyboard.press('Escape');
-    await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await expect(btn).toBeFocused();
+  test('no controls without a function: no language menu with one locale, no "Soon", no placeholder copy', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('[data-lang-menu]')).toHaveCount(0);
+    await expect(page.getByText(/\bsoon\b/i)).toHaveCount(0);
+    await expect(page.getByText(/screenshot placeholder/i)).toHaveCount(0);
   });
 });
 

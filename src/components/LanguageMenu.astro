@@ -1,11 +1,13 @@
 ---
-import { locales, type LocaleCode } from '@/i18n/locales';
+import { locales, enabledLocales, type LocaleCode } from '@/i18n/locales';
 import { withBase } from '@/config';
 import type { SiteContent } from '@/content/types';
 interface Props { content: SiteContent; locale: LocaleCode; id: string; align?: 'left' | 'right' }
 const { content, locale, id, align = 'right' } = Astro.props;
-const entries = Object.values(locales);
+// Disabled locales are never listed, and a menu with a single language is not shown at all.
+const entries = enabledLocales;
 ---
+{entries.length > 1 && (
 <div class="lang" data-lang-menu data-align={align}>
   <button type="button" class="lang__btn" aria-expanded="false" aria-controls={`${id}-list`}>
     <span class="sr-only">{content.ui.language}: </span><span class="mono lang__code" aria-hidden="false">{locales[locale].code.toUpperCase()}</span>
@@ -14,21 +16,15 @@ const entries = Object.values(locales);
   <ul class="lang__list" id={`${id}-list`} hidden>
     {entries.map((l) => (
       <li>
-        {l.enabled ? (
-          <a href={withBase(l.path)} lang={l.tag} hreflang={l.tag} aria-current={l.code === locale ? 'true' : undefined}>
+        <a href={withBase(l.path)} lang={l.tag} hreflang={l.tag} aria-current={l.code === locale ? 'true' : undefined}>
             <span>{l.label}</span>
             {l.code === locale && <span aria-hidden="true" class="lang__check">✓</span>}
           </a>
-        ) : (
-          <span class="lang__soon" lang={l.tag} aria-disabled="true">
-            <span>{l.label}</span>
-            <span class="mono">{content.ui.languageSoon}</span>
-          </span>
-        )}
       </li>
     ))}
   </ul>
 </div>
+)}
 <style is:global>
   .lang { position: relative; }
   .lang__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--color-text); border-radius: 2px; }
@@ -37,9 +33,8 @@ const entries = Object.values(locales);
   .lang__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   .lang__list { position: absolute; top: calc(100% + 6px); right: 0; min-width: 200px; background: var(--color-surface-raised); border: 1px solid var(--color-border); padding: 6px; z-index: 5; }
   .lang[data-align="left"] .lang__list { right: auto; left: 0; }
-  .lang__list a, .lang__soon { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 12px; font-weight: 500; font-size: 0.9375rem; }
+  .lang__list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 12px; font-weight: 500; font-size: 0.9375rem; }
   .lang__list a[aria-current="true"] { background: var(--color-surface-overlay); }
   .lang__check { color: var(--color-accent); }
-  .lang__soon { color: var(--color-text-muted); cursor: default; }
   @media (hover: hover) { .lang__list a:hover { background: var(--color-surface-overlay); } }
 </style>

@@ -25,13 +25,7 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
     </div>
     <ul class="contact__links reveal reveal--stagger">
       {c.links.map((l) => <li><a class="link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span><span class="sr-only"> {ui.newTab}</span></a></li>)}
-      <li>
-        {resume ? (
-          <a class="btn btn--primary btn--small" href={resume} download>{content.hero.ctaResume} <span aria-hidden="true">↓</span></a>
-        ) : (
-          <span class="btn btn--secondary btn--small" aria-disabled="true">{content.hero.ctaResume} <span class="btn__soon">{ui.languageSoon}</span></span>
-        )}
-      </li>
+      {resume && <li><a class="btn btn--primary btn--small" href={resume} download>{content.hero.ctaResume} <span aria-hidden="true">↓</span></a></li>}
     </ul>
   </div>
 </section>

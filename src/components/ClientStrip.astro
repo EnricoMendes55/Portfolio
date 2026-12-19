@@ -5,7 +5,23 @@ interface Props { content: SiteContent }
 const { content } = Astro.props;
 const { more } = content.work;
 const labels = { prev: content.ui.stripPrev, next: content.ui.stripNext };
+// Without authorized captures the sites are listed as links; no empty frames are published.
+const shots = Object.keys(import.meta.glob('/src/assets/shots/client-*.{png,jpg,jpeg,webp,avif}'));
+const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()!.startsWith(`client-${i + 1}.`)));
 ---
+{!hasShots ? (
+  <div class="strip reveal">
+    <h3 class="mono strip__title">{more.title} · {more.note}</h3>
+    <ul class="strip__list">
+      {more.items.map((it, i) => (
+        <li>
+          <span class="mono mono--accent">{String(i + 1).padStart(2, '0')}</span>
+          <a class="link link--static" href={it.url} target="_blank" rel="noopener noreferrer">{it.label} <span aria-hidden="true">↗</span><span class="sr-only"> {content.ui.newTab}</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
 <div class="strip reveal" data-strip>
   <div class="strip__head">
     <h3 class="mono">{more.title} · {more.note}</h3>
@@ -17,7 +33,7 @@ const labels = { prev: content.ui.stripPrev, next: content.ui.stripNext };
   <ul class="strip__track" tabindex="0" aria-label={more.title} data-strip-track>
     {more.items.map((it, i) => (
       <li class="strip__item">
-        <Shot slug={`client-${i + 1}`} frameUrl={it.label} alt={`Placeholder for a screenshot of ${it.name}`} kind={i % 2 ? 'tech' : 'realestate'} placeholderLabel={more.placeholderNote} ratio="17 / 10" sizes="(min-width: 768px) 430px, 80vw" />
+        <Shot slug={`client-${i + 1}`} frameUrl={it.label} alt={`${it.name} website`} kind={i % 2 ? 'tech' : 'realestate'} placeholderLabel={more.placeholderNote} ratio="17 / 10" sizes="(min-width: 768px) 430px, 80vw" />
         <p class="strip__cap">
           <span class="mono mono--accent">{String(i + 1).padStart(2, '0')}</span>
           <a class="link link--static" href={it.url} target="_blank" rel="noopener noreferrer">{it.label} <span aria-hidden="true">↗</span><span class="sr-only"> {content.ui.newTab}</span></a>
@@ -26,6 +42,7 @@ const labels = { prev: content.ui.stripPrev, next: content.ui.stripNext };
     ))}
   </ul>
 </div>
+)}
 <style is:global>
   .strip { margin-top: clamp(56px, 6vw, 88px); }
   .strip__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
@@ -35,6 +52,10 @@ const labels = { prev: content.ui.stripPrev, next: content.ui.stripNext };
   @media (hover: hover) { .strip__btn:not([disabled]):hover { border-color: var(--color-text); } }
   .strip__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; overscroll-behavior-x: contain; }
   .strip__item { flex: none; width: min(80vw, 430px); scroll-snap-align: start; }
+  .strip__title { margin-bottom: 8px; }
+  .strip__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); column-gap: 24px; }
+  .strip__list li { display: flex; align-items: center; gap: 14px; min-height: 56px; min-width: 0; border-top: 1px solid var(--color-border-subtle); }
+  .strip__list a { overflow-wrap: anywhere; }
   .strip__cap { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 </style>
 <script>

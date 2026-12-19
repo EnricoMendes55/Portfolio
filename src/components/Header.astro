@@ -17,11 +17,7 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
     </nav>
     <div class="hdr__tools">
       <LanguageMenu content={content} locale={locale} id="lang-d" />
-      {resume ? (
-        <a class="btn btn--secondary btn--small hdr__resume" href={resume} download>{ui.resume} <span aria-hidden="true">↓</span></a>
-      ) : (
-        <span class="btn btn--secondary btn--small hdr__resume" aria-disabled="true" title={ui.resumeSoonNote}>{ui.resume} <span class="btn__soon">{ui.languageSoon}</span></span>
-      )}
+      {resume && <a class="btn btn--secondary btn--small hdr__resume" href={resume} download>{ui.resume} <span aria-hidden="true">↓</span></a>}
       <button type="button" class="hdr__burger" data-menu-open aria-haspopup="dialog" aria-label={ui.menuOpen}>
         <span></span><span></span>
       </button>
@@ -47,11 +43,7 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
   </nav>
   <div class="menu__foot">
     <LanguageMenu content={content} locale={locale} id="lang-m" align="left" />
-    {resume ? (
-      <a class="btn btn--secondary" href={resume} download>{ui.resume} ↓</a>
-    ) : (
-      <span class="btn btn--secondary" aria-disabled="true">{ui.resume} <span class="btn__soon">{ui.languageSoon}</span></span>
-    )}
+    {resume && <a class="btn btn--secondary" href={resume} download>{ui.resume} ↓</a>}
   </div>
 </dialog>
 
