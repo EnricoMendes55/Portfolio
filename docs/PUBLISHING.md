@@ -21,5 +21,5 @@ git pull
 git revert -m 1 <merge-commit>
 git push
 ```
-The push redeploys the previous site with its own original workflow.
+The push redeploys the previous site with its own original workflow. Drilled locally (December 2026): merge followed by revert gave a tree identical to `04dfd2e`.
 Never force-push `main`. Do not rely on re-running old Actions runs (they expire) or on dispatching from a tag (the `github-pages` environment restricts branches).
