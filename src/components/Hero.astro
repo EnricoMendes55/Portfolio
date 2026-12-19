@@ -70,6 +70,9 @@ const hasPhoto = Object.keys(photos).length > 0;
   .hero__title .line:nth-child(2) .line__in { font-weight: 600; }
   .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .hero__title .em-accent { font-size: 1.04em; }
+  /* Portuguese and Spanish headlines are longer: scale them so they clear the portrait like the English one. */
+  :is(:lang(pt-BR), :lang(es)) .hero__title { font-size: calc(var(--fs-display) * 0.82); }
+  @media (min-width: 1024px) and (max-width: 1279px) { :is(:lang(pt-BR), :lang(es)) .hero__title { font-size: calc(var(--fs-display) * 0.72); } }
   .hero__role { display: flex; align-items: center; gap: 14px; margin-top: clamp(20px, 3.4vh, 34px); font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); font-weight: 500; letter-spacing: -0.01em; }
   .hero__role i { width: 11px; height: 11px; background: var(--color-accent); border-radius: 2px; flex: none; }
   .hero__lead { margin-top: 18px; max-width: 34ch; font-size: var(--fs-lead); }

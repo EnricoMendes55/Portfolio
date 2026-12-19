@@ -104,9 +104,9 @@ test.describe('navigation', () => {
     await expect(page.locator('#capabilities')).toBeInViewport();
   });
 
-  test('no controls without a function: no language menu with one locale, no "Soon", no placeholder copy', async ({ page }) => {
+  test('no controls without a function: language menu lists three languages, no "Soon", no placeholder copy', async ({ page }) => {
     await page.goto('./');
-    await expect(page.locator('[data-lang-menu]')).toHaveCount(0);
+    await expect(page.locator('.hdr__tools [data-lang-menu] li')).toHaveCount(3);
     await expect(page.getByText(/\bsoon\b/i)).toHaveCount(0);
     await expect(page.getByText(/screenshot placeholder/i)).toHaveCount(0);
   });
