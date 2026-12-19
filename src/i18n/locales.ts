@@ -1,4 +1,6 @@
 import en from '@/content/en';
+import es from '@/content/es';
+import ptBr from '@/content/pt-br';
 import type { SiteContent } from '@/content/types';
 
 /**
@@ -24,8 +26,8 @@ export const defaultLocale: LocaleCode = 'en';
 
 export const locales: Record<LocaleCode, LocaleEntry> = {
   en: { code: 'en', tag: 'en', path: '', label: 'English', enabled: true, content: en },
-  'pt-br': { code: 'pt-br', tag: 'pt-BR', path: 'pt-br/', label: 'Português (BR)', enabled: false },
-  es: { code: 'es', tag: 'es', path: 'es/', label: 'Español', enabled: false },
+  'pt-br': { code: 'pt-br', tag: 'pt-BR', path: 'pt-br/', label: 'Português (BR)', enabled: true, content: ptBr },
+  es: { code: 'es', tag: 'es', path: 'es/', label: 'Español', enabled: true, content: es },
 };
 
 export const enabledLocales = Object.values(locales).filter((l) => l.enabled);

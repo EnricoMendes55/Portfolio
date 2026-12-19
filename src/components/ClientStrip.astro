@@ -36,7 +36,7 @@ const hasShots = more.items.every((_, i) => shots.some((f) => f.split('/').pop()
   <ul class="strip__track" tabindex="0" aria-label={more.title} data-strip-track>
     {more.items.map((it, i) => (
       <li class="strip__item">
-        <Shot slug={`client-${i + 1}`} frameUrl={it.label} alt={`${it.name} website`} kind={i % 2 ? 'tech' : 'realestate'} placeholderLabel={more.placeholderNote} ratio="17 / 10" sizes="(min-width: 768px) 430px, 80vw" />
+        <Shot slug={`client-${i + 1}`} frameUrl={it.label} alt={content.ui.siteAlt.replace('{name}', it.name)} kind={i % 2 ? 'tech' : 'realestate'} placeholderLabel={more.placeholderNote} ratio="17 / 10" sizes="(min-width: 768px) 430px, 80vw" />
         <p class="strip__cap">
           <span class="mono mono--accent">{String(i + 1).padStart(2, '0')}</span>
           <a class="link link--static" href={it.url} target="_blank" rel="noopener noreferrer">{it.label} <span aria-hidden="true">↗</span><span class="sr-only"> {content.ui.newTab}</span></a>

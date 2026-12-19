@@ -53,6 +53,8 @@ const en: SiteContent = {
     stripPrev: 'Previous sites',
     stripNext: 'Next sites',
     newTab: '(opens in a new tab)',
+    homeLabel: 'EMV, back to top',
+    siteAlt: '{name} website',
   },
   hero: {
     eyebrow: 'Enrico Mendes Vienhage',
@@ -352,6 +354,23 @@ const en: SiteContent = {
     ],
     hint: 'Drag the champagne handles.',
     keyboardHint: 'Or type values in the number fields. Arrow keys also move a focused handle.',
+    logoPreset: 'Logo',
+    legendLabel: 'How to read it',
+    rangeHint: 'x between 0 and 1, y between -0.33 and 1.33.',
+    handle: 'Handle {n}',
+    handleState: 'Handle {n}: x {x}, y {y}. Arrow keys move it.',
+    copied: 'Copied: {css}',
+    copyFailed: 'Copy failed. Select the CSS text instead.',
+    resetStatus: 'Reset: {css}',
+  },
+  diagrams: {
+    architecture: {
+      layers: ['Tokens', 'Mixins', 'Components', 'Site theme', 'Client site'],
+      notes: ['Color, type, space', 'Responsive, layout, type', 'Reusable blocks, documented', 'Per-client overrides only', 'Output on the platform'],
+    },
+    briefing: { individual: 'Individual', link: 'link', steps: '11 steps · conditional branches · autosave · upload', note: 'Conceptual flow. No real data or screens.' },
+    dashboard: { tiles: [['Open items', '128'], ['On time', '92%'], ['Avg. cycle', '3.4 d']], volume: 'Weekly volume', trend: 'Trend', note: 'Fictional data, for illustration only.' },
+    crm: { browser: 'Browser', app: 'Next.js app', services: ['PostgreSQL + RLS', 'Auth + 2FA', 'Storage'], ci: 'CI · deploy · daily encrypted backup', quality: 'Quality', tests: 'Unit tests · end-to-end tests · database tests · documentation', note: 'Conceptual diagram. No real screens or data.' },
   },
   about: {
     title: 'About',

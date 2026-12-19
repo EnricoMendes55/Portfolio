@@ -25,6 +25,8 @@ export function initCurveLab(root: HTMLElement): void {
   const status = q<HTMLElement>('[data-lab-status]');
   const presets = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset]'));
   const def: number[] = JSON.parse(root.dataset.default!);
+  const text: Record<'handle' | 'state' | 'copied' | 'failed' | 'reset', string> = JSON.parse(root.dataset.text!);
+  const fill = (tpl: string, values: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
   let v = [...def]; // x1 y1 x2 y2
   let anim: Animation | null = null;
   let run = 0; // generation counter: a new replay cancels the previous dot loop
@@ -42,7 +44,7 @@ export function initCurveLab(root: HTMLElement): void {
       const x = round2(v[i * 2]), y = round2(v[i * 2 + 1]);
       h.setAttribute('aria-valuenow', String(x));
       h.setAttribute('aria-valuetext', `x ${x}, y ${y}`);
-      h.setAttribute('aria-label', `Handle ${i + 1}: x ${x}, y ${y}. Arrow keys move it.`);
+      h.setAttribute('aria-label', fill(text.state, { n: i + 1, x, y }));
     });
     fields.forEach((f, i) => { if (document.activeElement !== f) f.value = String(round2(v[i])); });
     cssOut.textContent = css();
@@ -114,17 +116,17 @@ export function initCurveLab(root: HTMLElement): void {
   }));
   fields.forEach((f) => f.addEventListener('change', () => { f.setAttribute('aria-invalid', 'false'); f.value = String(round2(v[fields.indexOf(f)])); render(); if (!reduce()) play(); }));
   presets.forEach((p) => p.addEventListener('click', () => { setV(JSON.parse(p.dataset.preset!)); status.textContent = `${p.textContent}: ${css()}`; }));
-  q('[data-reset]').addEventListener('click', () => { dur.value = '800'; durOut.textContent = '800 ms'; setV(def); status.textContent = `Reset: ${css()}`; });
+  q('[data-reset]').addEventListener('click', () => { dur.value = '800'; durOut.textContent = '800 ms'; setV(def); status.textContent = fill(text.reset, { css: css() }); });
   q('[data-replay]').addEventListener('click', play);
   dur.addEventListener('input', () => { durOut.textContent = `${dur.value} ms`; });
 
   const copyBtn = q<HTMLButtonElement>('[data-copy-css]');
   const copyLabel = q<HTMLElement>('[data-copy-css-label]');
   copyBtn.addEventListener('click', async () => {
-    const text = `transition-timing-function: ${css()};`;
+    const value = `transition-timing-function: ${css()};`;
     const orig = copyLabel.textContent;
-    try { await navigator.clipboard.writeText(text); copyLabel.textContent = '✓'; status.textContent = `Copied: ${text}`; }
-    catch { status.textContent = 'Copy failed. Select the CSS text instead.'; }
+    try { await navigator.clipboard.writeText(value); copyLabel.textContent = '✓'; status.textContent = fill(text.copied, { css: value }); }
+    catch { status.textContent = text.failed; }
     setTimeout(() => { copyLabel.textContent = orig; }, 1600);
   });
 
