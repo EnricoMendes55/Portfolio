@@ -10,7 +10,7 @@ Nothing. `npm run check:release` passes.
 
 ## To review (optional)
 - Capability grouping (core / used in projects / complementary) is a proposal derived from project evidence.
-- Case 1 (Baires): problem/decision wording is minimal; add specifics you can verify.
+- Case 1 (Baires): the visual concept came from a client-provided prototype; keep that attribution. No performance figures were kept, so none are quoted.
 - Résumé source of truth: `public/resume.pdf`. Keep dates and figures in `src/content/en.ts` consistent with it.
 
 ## Translations

@@ -13,6 +13,8 @@ export interface CaseContent {
   kind: 'featured' | 'engineering';
   title: string;
   /** Short role line under the title. */
+  /** Optional one-line headline shown above the summary. */
+  headline?: string;
   role: string;
   /** Mono eyebrow in the dialog (company and position). */
   org: string;
