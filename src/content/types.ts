@@ -81,6 +81,9 @@ export interface SiteContent {
     stripPrev: string;
     stripNext: string;
     newTab: string;
+    homeLabel: string;
+    /** Alt text of a client-site capture; {name} is replaced. */
+    siteAlt: string;
   };
   hero: {
     eyebrow: string;
@@ -126,6 +129,20 @@ export interface SiteContent {
     hint: string;
     keyboardHint: string;
     legend: string[];
+    logoPreset: string;
+    legendLabel: string;
+    rangeHint: string;
+    handle: string;        // "Handle {n}"
+    handleState: string;   // "... {n} ... {x} ... {y}"
+    copied: string;        // "... {css}"
+    copyFailed: string;
+    resetStatus: string;   // "... {css}"
+  };
+  diagrams: {
+    architecture: { layers: string[]; notes: string[] };
+    briefing: { individual: string; link: string; steps: string; note: string };
+    dashboard: { tiles: [string, string][]; volume: string; trend: string; note: string };
+    crm: { browser: string; app: string; services: string[]; ci: string; quality: string; tests: string; note: string };
   };
   about: {
     title: string; note: string;

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Source of public/og-image.png (1200x630). Render with scripts/og/render.ps1 (headless Chrome/Edge).
-     Type-only composition until the final portrait is available; then add the photo on the right with the same edge fade as the hero. -->
+     Portrait on the right with the same edge fade as the hero. -->
 <meta charset="utf-8">
 <style>
   @font-face { font-family: Bricolage; font-weight: 200 800; src: url("../../src/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); }
@@ -12,21 +12,18 @@
   svg.bg { position: absolute; inset: 0; }
   .logo { position: absolute; left: 64px; top: 52px; height: 40px; }
   .mono { position: absolute; left: 64px; font: 400 15px "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #96938e; }
-  h1 { position: absolute; left: 64px; top: 196px; margin: 0; width: 1100px; white-space: nowrap; font-weight: 500; font-size: 86px; line-height: .98; letter-spacing: -.035em; }
-  h1 em { font: italic 400 90px Newsreader, serif; color: #d0aa73; letter-spacing: -.02em; }
-  .role { position: absolute; left: 64px; top: 410px; display: flex; align-items: center; gap: 16px; font-weight: 500; font-size: 36px; }
+  .photo { position: absolute; right: -95px; bottom: 0; height: 630px; -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 38%); mask-image: linear-gradient(90deg, transparent 2%, #000 38%); }
+  h1 { position: absolute; left: 64px; top: 208px; margin: 0; width: 720px; white-space: nowrap; font-weight: 500; font-size: 64px; text-shadow: 0 0 24px #101010; line-height: .98; letter-spacing: -.035em; }
+  h1 em { font: italic 400 68px Newsreader, serif; color: #d0aa73; letter-spacing: -.02em; }
+  .role { position: absolute; left: 64px; top: 388px; display: flex; align-items: center; gap: 16px; font-weight: 500; font-size: 36px; }
   .role i { width: 13px; height: 13px; background: #d0aa73; border-radius: 2px; }
   .name { top: 496px; color: #b3b0aa; }
   .url { top: 540px; font-size: 14px; }
 </style>
 <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<img class="photo" src="../../src/assets/photo/hero.png" alt="">
 <svg class="bg" viewBox="0 0 1200 630" fill="none">
-  <path d="M700 560C900 560 800 120 1060 120" stroke="#f0ede7" stroke-opacity=".18" stroke-width="2"/>
-  <path d="M700 560H900M1060 120H840" stroke="#d0aa73" stroke-opacity=".4"/>
-  <rect x="692" y="552" width="16" height="16" rx="2" fill="#f0ede7" fill-opacity=".45"/>
-  <rect x="1052" y="112" width="16" height="16" rx="2" fill="#f0ede7" fill-opacity=".45"/>
-  <circle cx="900" cy="560" r="6" fill="#d0aa73" fill-opacity=".65"/><circle cx="840" cy="120" r="6" fill="#d0aa73" fill-opacity=".65"/>
-  <path d="M64 330H1136" stroke="#d0aa73" stroke-opacity=".22"/><rect x="58" y="324" width="12" height="12" rx="2" fill="#d0aa73"/>
+  <path d="M64 362H620" stroke="#d0aa73" stroke-opacity=".3"/><rect x="58" y="356" width="12" height="12" rx="2" fill="#d0aa73"/>
 </svg>
 <svg class="logo" viewBox="0 0 157.3 64"><path d="M12 52C40 52 24 12 52 12" fill="none" stroke="#f0ede7" stroke-width="4"/><rect x="8.5" y="48.5" width="7" height="7" rx="1.5" fill="#f0ede7"/><rect x="48.5" y="8.5" width="7" height="7" rx="1.5" fill="#f0ede7"/><path d="M12 52H40M52 12H24" stroke="#d0aa73" stroke-width="1.4"/><circle cx="40" cy="52" r="3.2" fill="#d0aa73"/><circle cx="24" cy="12" r="3.2" fill="#d0aa73"/><path d="M73 46V18H79.13V46ZM77.377 46V40.853H92.777V46ZM77.377 34.206V29.554H90.818V34.206ZM77.377 23.147V18H92.777V23.147Z M98.097 46V18H107.352L113.681 38.873H113.765L119.988 18H128.776V46H123.07V24.173H122.986L116.176 46H110.626L103.888 24.166H103.803V46Z M140.354 46 131.296 18H137.964L144.285 40.888H144.413L150.628 18H157.288L148.238 46Z" fill="#f0ede7"/></svg>
 <h1>Designed with intention.<br>Built with <em>precision.</em></h1>

@@ -51,7 +51,7 @@ const cases = content.work.cases;
               )}
               {c.metricsNote && <p class="mono mono--plain case__mnote">{c.metricsNote}</p>}
               <div class="case__visual">
-                <CaseVisual c={c} sizes="(min-width: 1024px) 760px, 92vw" />
+                <CaseVisual c={c} diagrams={content.diagrams} sizes="(min-width: 1024px) 760px, 92vw" />
                 <p class="mono mono--plain case__vnote">{c.visualNote}</p>
               </div>
             </section>

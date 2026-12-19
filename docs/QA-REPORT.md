@@ -89,9 +89,14 @@ Published by merging PR #1 (`79bf15c`); deploy run 50518201273 passed the releas
 - Lighthouse, 3 runs, median: mobile 100 / 100 / 100 / 100, LCP 1.43 s, CLS 0; desktop 100 / 100 / 100 / 100, LCP 0.36 s, CLS 0.003. Lab values; INP not measured.
 - Not tested: screen reader, share-preview debuggers of each network. The owner validated a pre-release build on a real phone.
 
-## Open items after publication
-- Brazilian Portuguese and Spanish versions (only English is published).
-- The share image predates the portrait and needs replacing.
-- Résumé: a stray space in "AI- assisted" and the supervisor job title differs from the site.
-- Owner's review of the published version on a real phone and manual check of the LinkedIn link.
+## Release candidate: languages, share image, résumé (December 2026)
+Not published until the owner approves it.
 
+- Added Brazilian Portuguese and Spanish. New share image with the portrait (1200x630, one English image for the three languages). Résumé: "AI-assisted" spacing and the "Front-end Development Supervisor" title fixed; the role line is set slightly condensed to stay inside the margin.
+- `astro check` 0 errors; unit 9/9; Playwright 293 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI). Per language: metadata and hreflang, six case deep links, diagram labels, overflow and header spacing from 320 to 1440, axe on the page and a case.
+- Lighthouse on the local production build, 3 runs per language and form factor: performance 99 to 100, accessibility, best practices and SEO 100; CLS 0; LCP 0.9 to 1.8 s mobile, about 0.26 s desktop. Local lab values, not comparable with production.
+
+## Still open
+- Owner's review of the candidate, including a real phone and the translations.
+- Manual check of the LinkedIn link.
+- Share previews on each network after publication.

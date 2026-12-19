@@ -5,14 +5,14 @@ const { curveLab: c } = Astro.props.content;
 // Default state is the logo itself: M12 52 C40 52 24 12 52 12 on a 40-unit box = cubic-bezier(.7, 0, .3, 1).
 const def = [0.7, 0, 0.3, 1];
 ---
-<div class="lab reveal" data-lab data-default={JSON.stringify(def)}>
+<div class="lab reveal" data-lab data-text={JSON.stringify({ handle: c.handle, state: c.handleState, copied: c.copied, failed: c.copyFailed, reset: c.resetStatus })} data-default={JSON.stringify(def)}>
   <div class="lab__copy">
     <p class="mono mono--accent">{c.eyebrow}</p>
     <h3 class="lab__title">{c.title}</h3>
     <p class="body-serif">{c.text}</p>
 
     <div class="lab__presets" role="group" aria-label={c.labels.presets}>
-      <button type="button" class="chip" data-preset={JSON.stringify(def)}>Logo</button>
+      <button type="button" class="chip" data-preset={JSON.stringify(def)}>{c.logoPreset}</button>
       {c.presets.map((p) => <button type="button" class="chip" data-preset={JSON.stringify(p.value)}>{p.name}</button>)}
     </div>
 
@@ -28,8 +28,8 @@ const def = [0.7, 0, 0.3, 1];
     <div class="lab__out">
       <code data-css>cubic-bezier(0.7, 0, 0.3, 1)</code>
       <button type="button" class="btn btn--secondary btn--small" data-copy-css><span data-copy-css-label>{c.labels.copyCss}</span></button>
-      <ul class="lab__legend mono mono--plain" aria-label="How to read it">{c.legend.map((l, i) => <li><i aria-hidden="true">{i + 1}</i>{l}</li>)}</ul>
-      <span id="lab-range" class="sr-only">x between 0 and 1, y between -0.33 and 1.33.</span>
+      <ul class="lab__legend mono mono--plain" aria-label={c.legendLabel}>{c.legend.map((l, i) => <li><i aria-hidden="true">{i + 1}</i>{l}</li>)}</ul>
+      <span id="lab-range" class="sr-only">{c.rangeHint}</span>
       <span class="sr-only" role="status" aria-live="polite" data-lab-status></span>
     </div>
   </div>
@@ -45,10 +45,10 @@ const def = [0.7, 0, 0.3, 1];
       <rect x="76.5" y="316.5" width="7" height="7" rx="1.5" fill="#f0ede7"/>
       <rect x="316.5" y="76.5" width="7" height="7" rx="1.5" fill="#f0ede7"/>
       <circle data-dot r="4.5" fill="#d0aa73" cx="80" cy="320"/>
-      <g data-h="1" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label="Handle 1" aria-valuemin="0" aria-valuemax="1">
+      <g data-h="1" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label={c.handle.replace('{n}', '1')} aria-valuemin="0" aria-valuemax="1">
         <circle class="hit" r="24" fill="transparent"/><circle class="knob" r="8" fill="#d0aa73"/>
       </g>
-      <g data-h="2" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label="Handle 2" aria-valuemin="0" aria-valuemax="1">
+      <g data-h="2" class="lab__h" tabindex="0" role="slider" aria-roledescription="control point" aria-label={c.handle.replace('{n}', '2')} aria-valuemin="0" aria-valuemax="1">
         <circle class="hit" r="24" fill="transparent"/><circle class="knob" r="8" fill="#d0aa73"/>
       </g>
     </svg>

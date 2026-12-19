@@ -14,7 +14,7 @@ No animation library: CSS, SVG, the Web Animations API and IntersectionObserver 
 
 ## Rendering and URLs
 - `base: '/Portfolio'`, `trailingSlash: 'always'`, site `https://enricomendes55.github.io`.
-- One landing per language: `/` (EN), later `/pt-br/` and `/es/` (enabled in `src/i18n/locales.ts` when complete). No automatic language redirects.
+- One landing per language: `/` (EN), `/pt-br/` and `/es/` (enabled in `src/i18n/locales.ts`). No automatic language redirects.
 - Hash anchors: `#top #work #experience #capabilities #about #contact`. Cases deep-link with `#case-<slug>`.
 - Legacy URLs: see `docs/LEGACY-URLS.md`.
 

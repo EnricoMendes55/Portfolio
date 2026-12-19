@@ -11,7 +11,7 @@ const resume = SITE.resumePath ? withBase(SITE.resumePath) : null;
 ---
 <header class="hdr" data-header>
   <div class="hdr__in wrap">
-    <a class="hdr__logo" href="#top" aria-label="EMV, back to top"><Logo height={28} animated /></a>
+    <a class="hdr__logo" href="#top" aria-label={ui.homeLabel}><Logo height={28} animated /></a>
     <nav class="hdr__nav" aria-label={ui.navLabel}>
       {ui.nav.map((n) => <a href={`#${n.id}`} data-nav={n.id}>{n.label}</a>)}
     </nav>
