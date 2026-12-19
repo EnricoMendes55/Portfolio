@@ -71,10 +71,10 @@ TBT is not INP. INP was not measured (no field data, no instrumented interaction
 | Perf | INP | n/a | field/trace | NOT TESTED |
 
 ## Phase 7 readiness (pre-deploy)
-**NO-GO for publication**: the definitive photograph, the updated English résumé and owner confirmations are missing. Nothing was merged or deployed.
+**GO** (December 2026), approved by the owner. Photograph, résumé and facts are in; `npm run check:release` passes.
 
-Done: previous release tagged; release gate and tests added to `deploy.yml`; controls without function removed (résumé "Soon", single-language selector); client work without authorized captures listed as links; 55 Tech home page captured (cookies declined).
+Done: previous release tagged; release gate and tests added to `deploy.yml`; controls without function removed; public home pages captured for the Baires case and four more sites; owner validated the build on a real mobile device.
 
-Validation: `astro check` 0 errors, unit 9/9, Playwright 157 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI), `npm audit` 4 moderate (unchanged, build-time). No linter is configured.
+Validation: `astro check` 0 errors, unit 9/9, Playwright 161 passed / 15 skipped (Chromium, WebKit, two emulations; Firefox runs in CI). One earlier full run had 5 failures on emulated mobile WebKit that did not recur in two reruns. `npm audit` 4 moderate (unchanged, build-time). No linter is configured.
 
-Not run (needs a live deployment): production smoke tests, live Lighthouse, live accessibility and SEO checks, share previews.
+Not run before publication: production smoke tests, live Lighthouse, live accessibility and SEO checks, share previews.
